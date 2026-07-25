@@ -1,14 +1,10 @@
 # robots.txt — 마곡코엔이비인후과 어지럼증 클리닉
 # ===========================================================
 # 구글봇, 네이버봇 모두 허용
-# www/non-www 혼재 방지: 서버에서 non-www → www 301 리다이렉트 설정 필수
-#   예) GitHub Pages: CNAME 파일에 www.magok-dizziness.site 입력
-#       Gabia DNS: A 레코드 www → GitHub Pages IP
+# 도메인: 마곡어지럼증.com (xn--399aq4snmb30xbxe7f.com)
 # ===========================================================
 
 User-agent: *
 Allow: /
-
-Allow: /naver*.html
 
 Sitemap: https://xn--399aq4snmb30xbxe7f.com/sitemap.xml
