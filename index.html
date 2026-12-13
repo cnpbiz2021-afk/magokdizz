@@ -454,7 +454,7 @@
     }
     .hero-title .ln { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
     .hero-title .ln > span { display: inline-block; }
-    .hero-title .ln:nth-of-type(3) { padding-left: 1.3em; }
+    .hero-title .ln:nth-of-type(3) { padding-left: 0; }
 
     .hero-lower { display: flex; align-items: flex-end; margin-top: auto; padding: 36px 0 40px; }
     .hero-desc { font-size: clamp(17px, 1.3vw, 19px); max-width: 29em; margin-bottom: 28px; }
@@ -480,10 +480,10 @@
       position: absolute; inset: 15% 15% 17% 17%; overflow: hidden;
       border-radius: 52% 48% 47% 53% / 49% 53% 47% 51%;
     }
-    .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
     .hero-caption {
-      position: absolute; right: 0; bottom: -1%; text-align: right;
-      background: var(--paper); padding: 10px 0 4px 18px; line-height: 1.5;
+      position: absolute; right: 0; bottom: -5%; text-align: right;
+      background: var(--paper); padding: 2px 0 2px 16px; line-height: 1.45;
     }
     .fc-label { font-size: 15px; color: var(--sub); }
     .fc-value { font-size: 18px; font-weight: 700; color: var(--ink); }
@@ -893,12 +893,12 @@
             <div class="hero-blob"></div>
             <div class="hero-photo">
             <img
-              src="magok-dizziness-clinic-vng.png"
+              src="images/doctor-hero.webp"
               alt="마곡 어지럼증 검사 VNG 비디오안진검사 장비"
               class="hero-img"
               loading="eager"
               fetchpriority="high"
-              width="560" height="460"
+              width="1080" height="1080"
             >
             </div>
             <svg class="hero-ring" viewBox="0 0 700 700" aria-hidden="true">
