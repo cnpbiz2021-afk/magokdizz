@@ -24,9 +24,7 @@
   <!-- ====================================================
        네이버 SEO 특화
        ==================================================== -->
-  <!-- 네이버 서치어드바이저 사이트 인증코드 (아래 content 값을 실제 인증코드로 교체) -->
-  <!-- 발급 경로: https://searchadvisor.naver.com → 사이트 등록 → HTML 태그 인증 -->
-  <meta name="naver-site-verification" content="[네이버_서치어드바이저_인증코드_플레이스홀더]">
+  <!-- 네이버 서치어드바이저 사이트 인증: naver51d672e9ca361eddcb73f1a493266e72.html 파일로 완료 -->
 
   <!-- ====================================================
        Open Graph (구글·네이버·카카오톡 공유 미리보기 공통)
@@ -80,15 +78,21 @@
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday","Tuesday","Wednesday","Friday"],
+            "dayOfWeek": ["Monday","Tuesday","Thursday","Friday"],
             "opens": "09:00",
-            "closes": "18:30"
+            "closes": "13:00"
           },
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Thursday"],
+            "dayOfWeek": ["Monday","Tuesday","Thursday","Friday"],
+            "opens": "14:00",
+            "closes": "19:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Wednesday"],
             "opens": "09:00",
-            "closes": "20:00"
+            "closes": "13:00"
           },
           {
             "@type": "OpeningHoursSpecification",
@@ -116,9 +120,9 @@
           }
         ],
         "sameAs": [
-          "https://[메인병원사이트URL]",
-          "https://blog.naver.com/necter81",
-          "https://[네이버플레이스URL]"
+          "https://xn--399aq4snmb30xbxe7f.com/",
+          "https://blog.naver.com/magok2b",
+          "https://naver.me/Fcmf7Et8"
         ],
         "image": "https://xn--399aq4snmb30xbxe7f.com/magok-dizziness-clinic-vng.png"
       },
@@ -219,7 +223,7 @@
             "name": "마곡코엔이비인후과는 어디에 위치하나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "마곡코엔이비인후과는 서울 강서구 공항대로 164 류마타워 305호에 위치합니다. 마곡나루역에서 도보 5분 거리이며, 전화 예약은 0507-1426-5075로 가능합니다."
+              "text": "마곡코엔이비인후과는 서울 강서구 공항대로 164 류마타워 305호에 위치합니다. 마곡역에서 도보 1분 거리이며, 전화 예약은 0507-1426-5075로 가능합니다."
             }
           },
           {
@@ -262,862 +266,519 @@
   <!-- Favicon -->
   <link rel="shortcut icon" href="magok-dizziness-clinic-vng.png" type="image/png">
 
-  <!-- Pretendard 폰트 (한국어 최적화) -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <!-- 서체: 마루부리(제목) · SUIT(본문) -->
+  <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2">
+  <script>document.documentElement.classList.add('js');</script>
 
   <style>
     /* =============================================
        디자인 토큰
+       색: 병원 실제 간판(남색·주황)과 로고의 하늘색에서 추출
+       서체: 제목 = 마루부리(화면용 명조), 본문 = SUIT
+       주황은 '이석(구슬)'을 뜻하는 곳에만 사용
        ============================================= */
+    @font-face {
+      font-family: 'MaruBuri'; font-weight: 400; font-display: swap;
+      src: url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'SUIT Variable'; font-weight: 100 900; font-display: swap;
+      src: url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.woff2') format('woff2');
+    }
+
     :root {
-      --brand-primary:   #1B4FD8;   /* 신뢰감·의료 블루 */
-      --brand-dark:      #1339A8;
-      --brand-light:     #EEF3FD;
-      --brand-accent:    #4F7EF7;
-      --brand-teal:      #0EA5B0;   /* 포인트 틸 */
-      --brand-teal-lt:   #E6F7F8;
-      --neutral-ink:     #111827;
-      --neutral-body:    #374151;
-      --neutral-sub:     #6B7280;
-      --neutral-line:    #E5E7EB;
-      --bg-gray:         #F9FAFB;
-      --white:           #FFFFFF;
-      --success:         #10B981;
-      --warning:         #F59E0B;
-      --font:            'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-      --ease:            cubic-bezier(0.4, 0, 0.2, 1);
-      --transition:      all 0.3s var(--ease);
-      --radius-sm:       8px;
-      --radius-md:       12px;
-      --radius-lg:       20px;
-      --shadow-sm:       0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
-      --shadow-md:       0 4px 20px rgba(27,79,216,0.08);
-      --shadow-lg:       0 10px 40px rgba(27,79,216,0.12);
+      --paper:   #F3F6F9;
+      --white:   #FFFFFF;
+      --mist:    #E0E9F1;
+      --sky:     #C5DAE8;
+      --ink:     #1B2140;
+      --text:    #3B425E;
+      --sub:     #5D6582;
+      --indigo:  #33429A;
+      --deep:    #232C66;
+      --line:    rgba(27, 33, 64, 0.17);
+      --bead:    #E8732A;
+
+      --serif: 'MaruBuri', 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+      --sans:  'SUIT Variable', 'SUIT', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+
+      --gutter: clamp(20px, 3.6vw, 56px);
+      --gap-section: clamp(88px, 12vw, 176px);
+      --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: var(--font);
-      color: var(--neutral-body);
-      background: var(--white);
-      line-height: 1.7;
-      word-break: keep-all;
-      overflow-wrap: break-word;
+      font-family: var(--sans);
+      font-size: 17px; line-height: 1.75; font-weight: 450;
+      color: var(--text); background: var(--paper);
+      word-break: keep-all; overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
-    img { display: block; max-width: 100%; }
-    a { text-decoration: none; color: inherit; }
-    ul, ol { list-style: none; }
+    body.menu-open { overflow: hidden; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    address { font-style: normal; }
+    strong { font-weight: 700; color: var(--ink); }
+    h1, h2, h3, h4 { font-weight: 400; color: var(--ink); text-wrap: balance; }
+    :focus-visible { outline: 2px solid var(--indigo); outline-offset: 4px; border-radius: 4px; }
+    ::selection { background: var(--sky); color: var(--ink); }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-      width: 100%;
-    }
+    .container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); }
+    section { padding: var(--gap-section) 0; position: relative; }
 
-    section { padding: 96px 0; position: relative; }
-    section.bg-gray { background: var(--bg-gray); }
-    section.bg-dark { background: #0D1B3E; }
-    section.bg-blue { background: linear-gradient(135deg, #1B4FD8 0%, #0EA5B0 100%); }
+    /* 원문 이모지는 문서에 남기고 화면에서만 숨김 */
+    .emoji { display: none; }
 
     /* =============================================
        공통 타이포그래피
        ============================================= */
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
-      text-transform: uppercase; color: var(--brand-primary);
-      background: var(--brand-light); padding: 6px 14px;
-      border-radius: 100px; margin-bottom: 20px;
-      border: 1px solid rgba(27,79,216,0.15);
-    }
-    .badge.teal {
-      color: var(--brand-teal);
-      background: var(--brand-teal-lt);
-      border-color: rgba(14,165,176,0.2);
-    }
-    .badge-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--success); display: inline-block;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.6; transform: scale(0.85); }
-    }
-
+    .label { font-size: 16px; font-weight: 650; color: var(--indigo); line-height: 1.5; }
     .section-title {
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 800; color: var(--neutral-ink);
-      letter-spacing: -0.5px; line-height: 1.25;
-      margin-bottom: 16px;
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.7vw, 68px);
+      line-height: 1.3; letter-spacing: -0.045em; color: var(--indigo);
     }
-    .section-sub {
-      font-size: 17px; color: var(--neutral-sub);
-      max-width: 640px; line-height: 1.7; margin-bottom: 56px;
+    .section-sub { font-size: clamp(17px, 1.3vw, 19px); max-width: 35em; margin-top: 28px; }
+
+    .section-head { display: grid; grid-template-columns: 3fr 9fr; gap: 24px; }
+    .section-head .label { padding-top: 1.1em; }
+
+    .text-link {
+      display: inline-flex; align-items: baseline; gap: 8px;
+      font-weight: 700; color: var(--ink);
+      padding: 8px 0; min-height: 44px;
+      background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 1px no-repeat;
+      transition: color 0.3s, background-size 0.5s var(--ease);
     }
-    .text-blue { color: var(--brand-primary); }
-    .text-teal { color: var(--brand-teal); }
+    .arr { display: inline-block; transition: transform 0.45s var(--ease); }
+    .text-link:hover { color: var(--indigo); }
+    .text-link:hover .arr { transform: translateX(6px); }
 
     /* =============================================
        버튼
        ============================================= */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 8px; padding: 14px 28px; border-radius: var(--radius-sm);
-      font-size: 15px; font-weight: 700; cursor: pointer;
-      border: 2px solid transparent; transition: var(--transition);
-      white-space: nowrap; min-height: 48px; /* 터치 타겟 44px+ */
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 56px; padding: 0 30px; border-radius: 60px;
+      font-size: 17px; font-weight: 700; line-height: 1; white-space: nowrap;
+      border: 1px solid transparent;
+      transition: background-color 0.35s, color 0.35s, border-color 0.35s;
     }
-    .btn-primary {
-      background: var(--brand-primary); color: var(--white);
-      border-color: var(--brand-primary);
-    }
-    .btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-    .btn-outline {
-      background: transparent; color: var(--brand-primary);
-      border-color: var(--brand-primary);
-    }
-    .btn-outline:hover { background: var(--brand-light); transform: translateY(-2px); }
-    .btn-white {
-      background: var(--white); color: var(--brand-primary);
-      border-color: var(--white);
-    }
-    .btn-white:hover { background: var(--brand-light); transform: translateY(-2px); }
-    .btn-white-outline {
-      background: transparent; color: var(--white);
-      border-color: rgba(255,255,255,0.6);
-    }
-    .btn-white-outline:hover { background: rgba(255,255,255,0.1); }
     .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn-ink { background: var(--ink); color: var(--white); }
+    .btn-ink:hover { background: var(--indigo); }
+    .btn-line { border-color: rgba(27, 33, 64, 0.4); color: var(--ink); }
+    .btn-line:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
 
     /* =============================================
-       헤더
+       헤더: 아래로 읽는 동안 숨고, 올리면 나타남
        ============================================= */
     #site-header {
-      position: fixed; top: 0; left: 0; width: 100%; z-index: 9000;
-      height: 70px;
-      background: transparent;
-      border-bottom: 1px solid transparent;
-      transition: var(--transition);
+      position: fixed; inset: 0 0 auto; z-index: 9000; height: 88px;
+      transition: transform 0.5s var(--ease), background-color 0.4s, height 0.4s var(--ease);
     }
-    #site-header.scrolled {
-      background: rgba(255,255,255,0.97);
-      border-bottom-color: var(--neutral-line);
-      box-shadow: 0 4px 24px rgba(0,0,0,0.05);
-      backdrop-filter: blur(12px);
-    }
+    #site-header.scrolled { background: var(--paper); height: 72px; border-bottom: 1px solid var(--line); }
+    #site-header.tucked { transform: translateY(-100%); }
+    #site-header:focus-within { transform: none; }
     .header-inner {
-      max-width: 1180px; margin: 0 auto;
-      padding: 0 24px; height: 100%;
-      display: flex; align-items: center;
-      justify-content: space-between;
+      max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 var(--gutter);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
     }
-    .logo-wrap {
-      display: flex; align-items: center; gap: 10px;
-    }
-    .logo-img {
-      height: 32px;
-      width: auto;
-      object-fit: contain;
-    }
-    .logo-text {
-      font-size: 16px; font-weight: 800;
-      color: var(--neutral-ink); letter-spacing: -0.3px;
-      line-height: 1.2;
-    }
-    .logo-text small {
-      display: block; font-size: 11px;
-      font-weight: 500; color: var(--brand-primary);
-      letter-spacing: 0.5px;
-    }
+    .logo-wrap { display: inline-flex; align-items: center; gap: 12px; justify-self: start; }
+    .logo-img { height: 30px; width: auto; }
+    .logo-text { font-size: 17px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+    .logo-text small { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--sub); }
 
-    nav.main-nav { display: flex; align-items: center; gap: 4px; }
+    .main-nav { display: flex; gap: clamp(18px, 2.2vw, 36px); }
     .nav-link-item {
-      font-size: 14px; font-weight: 600;
-      color: var(--neutral-ink); padding: 8px 14px;
-      border-radius: 6px; transition: var(--transition);
+      position: relative; font-size: 16px; font-weight: 600; color: var(--ink);
+      padding: 10px 0; white-space: nowrap;
     }
-    .nav-link-item:hover { color: var(--brand-primary); background: var(--brand-light); }
+    .nav-link-item::after {
+      content: ''; position: absolute; left: 50%; bottom: 2px; width: 6px; height: 6px; margin-left: -3px;
+      border-radius: 50%; background: var(--bead);
+      opacity: 0; transform: translateY(-8px); transition: opacity 0.25s, transform 0.45s var(--ease);
+    }
+    .nav-link-item:hover::after { opacity: 1; transform: none; }
 
-    .header-cta {
-      display: flex; align-items: center; gap: 12px;
-    }
-    .header-phone {
-      font-size: 15px; font-weight: 700;
-      color: var(--brand-primary);
-      display: flex; align-items: center; gap: 6px;
-    }
-    .header-phone svg { width: 16px; height: 16px; fill: currentColor; }
+    .header-cta { display: flex; align-items: center; gap: 22px; justify-self: end; }
+    .header-phone { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .header-phone svg { width: 15px; height: 15px; fill: currentColor; }
+    .header-cta .btn { min-height: 46px; padding: 0 22px; font-size: 16px; }
 
-    #mobile-menu-btn {
-      display: none; background: none; border: none;
-      cursor: pointer; padding: 8px; border-radius: 6px;
-      min-width: 44px; min-height: 44px;
-      align-items: center; justify-content: center;
-    }
-    #mobile-menu-btn svg { width: 24px; height: 24px; stroke: var(--neutral-ink); }
+    #mobile-menu-btn { display: none; width: 48px; height: 48px; justify-self: end; align-items: center; justify-content: center; margin-right: -10px; }
+    #mobile-menu-btn svg { width: 28px; height: 28px; stroke: var(--ink); }
+    #mobile-menu-btn line { transition: transform 0.4s var(--ease), opacity 0.2s; transform-origin: 12px 12px; }
+    #mobile-menu-btn[aria-expanded="true"] line:nth-child(1) { transform: translateY(6px) rotate(45deg); transform-origin: 12px 6px; }
+    #mobile-menu-btn[aria-expanded="true"] line:nth-child(2) { opacity: 0; }
+    #mobile-menu-btn[aria-expanded="true"] line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); transform-origin: 12px 18px; }
 
-    /* 모바일 메뉴 */
     #mobile-menu {
-      display: none; position: fixed; top: 70px; left: 0;
-      width: 100%; background: var(--white);
-      border-bottom: 1px solid var(--neutral-line);
-      padding: 16px 24px 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      z-index: 8999;
+      position: fixed; inset: 0; z-index: 8999; background: var(--paper);
+      padding: 112px var(--gutter) 32px; overflow-y: auto;
+      display: flex; flex-direction: column;
+      visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0s 0.3s;
     }
-    #mobile-menu.open { display: block; }
+    #mobile-menu.open { visibility: visible; opacity: 1; transition: opacity 0.3s; }
     .mobile-nav-link {
-      display: block; padding: 14px 0;
-      font-size: 15px; font-weight: 600;
-      color: var(--neutral-ink);
-      border-bottom: 1px solid var(--neutral-line);
+      font-family: var(--serif); font-size: 30px; letter-spacing: -0.04em; line-height: 1.3;
+      color: var(--indigo); padding: 16px 0; border-bottom: 1px solid var(--line);
     }
-    .mobile-nav-link:last-child { border-bottom: none; }
     .mobile-phone-cta {
-      display: flex; align-items: center; gap: 8px;
-      margin-top: 16px; padding: 14px 20px;
-      background: var(--brand-primary);
-      border-radius: var(--radius-sm);
-      color: white; font-weight: 700; font-size: 15px;
-      min-height: 48px;
+      margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 58px; border-radius: 60px; background: var(--ink); color: var(--white); font-weight: 700;
     }
-    .mobile-phone-cta svg { width: 18px; height: 18px; fill: white; }
+    .mobile-phone-cta svg { width: 18px; height: 18px; fill: currentColor; }
 
     /* =============================================
-       히어로 섹션
+       히어로
        ============================================= */
-    .hero-section {
-      padding-top: 130px; padding-bottom: 80px;
-      background: linear-gradient(160deg, #EEF3FD 0%, #E6F7F8 50%, #FFFFFF 100%);
-      overflow: hidden; position: relative;
-    }
-    .hero-section::before {
-      content: '';
-      position: absolute; top: -100px; right: -100px;
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(27,79,216,0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
+    .hero-section { padding: 0; overflow: hidden; background: var(--paper); }
     .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 60px; align-items: center;
+      position: relative; min-height: max(720px, 100svh);
+      padding-top: clamp(112px, 15vh, 160px);
+      display: flex; flex-direction: column;
     }
-    .hero-content { position: relative; z-index: 1; }
+    .hero-content { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; pointer-events: none; }
+    .hero-content a { pointer-events: auto; }
     .hero-title {
-      font-size: clamp(32px, 5vw, 52px);
-      font-weight: 900; line-height: 1.2;
-      color: var(--neutral-ink);
-      letter-spacing: -1px; margin-bottom: 24px;
+      font-family: var(--serif); color: var(--indigo);
+      font-size: clamp(64px, min(6.5vw, 12vh), 94px);
+      line-height: 1.2; letter-spacing: -0.06em;
+      margin-top: 14px; text-wrap: nowrap;
     }
-    .hero-title .highlight {
-      color: var(--brand-primary);
-      position: relative;
-      display: inline-block;
-    }
-    .hero-title .highlight::after {
-      content: '';
-      position: absolute; bottom: 2px; left: 0; right: 0;
-      height: 4px; border-radius: 2px;
-      background: linear-gradient(90deg, var(--brand-primary), var(--brand-teal));
-      opacity: 0.25;
-    }
-    .hero-desc {
-      font-size: 17px; line-height: 1.75;
-      color: var(--neutral-body); margin-bottom: 36px;
-    }
-    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-title .ln { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+    .hero-title .ln > span { display: inline-block; }
+    .hero-title .ln:nth-of-type(3) { padding-left: 1.3em; }
+
+    .hero-lower { display: flex; align-items: flex-end; margin-top: auto; padding: 36px 0 40px; }
+    .hero-desc { font-size: clamp(17px, 1.3vw, 19px); max-width: 29em; margin-bottom: 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .hero-trust-badges {
-      display: flex; gap: 16px; margin-top: 40px;
-      flex-wrap: wrap;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
     }
-    .trust-badge {
-      display: flex; align-items: center; gap: 8px;
-      background: white; border: 1px solid var(--neutral-line);
-      border-radius: 100px; padding: 8px 16px;
-      font-size: 13px; font-weight: 600;
-      color: var(--neutral-body);
-      box-shadow: var(--shadow-sm);
-    }
-    .trust-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .trust-badge.blue svg { color: var(--brand-primary); }
-    .trust-badge.teal svg { color: var(--brand-teal); }
-    .trust-badge.green svg { color: var(--success); }
+    .trust-badge { padding: 22px 0 26px; font-size: 17px; font-weight: 650; color: var(--ink); }
 
-    .hero-image-wrap { position: relative; }
-    .hero-img {
-      width: 100%; border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      object-fit: cover; height: 460px;
-      /* 이미지 파일명: magok-dizziness-clinic-vng.png
-         alt 속성: 마곡 어지럼증 검사 VNG 비디오안진검사 장비 */
+    .hero-image-wrap {
+      position: absolute; z-index: 1;
+      width: min(47vw, 74vh, 680px); aspect-ratio: 1;
+      right: clamp(0px, 1.5vw, 32px); top: clamp(96px, 11.5vh, 124px);
     }
-    .hero-floating-card {
-      position: absolute; bottom: 24px; left: -24px;
-      background: white; border-radius: var(--radius-md);
-      padding: 16px 20px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-      display: flex; align-items: center; gap: 12px;
-      animation: floatUp 3s ease-in-out infinite;
+    .hero-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .hero-blob {
+      position: absolute; inset: 9% 7% 11% 10%; background: var(--sky);
+      border-radius: 47% 53% 44% 56% / 55% 46% 54% 45%;
     }
-    @keyframes floatUp {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+    .hero-photo {
+      position: absolute; inset: 15% 15% 17% 17%; overflow: hidden;
+      border-radius: 52% 48% 47% 53% / 49% 53% 47% 51%;
     }
-    .fc-icon {
-      width: 44px; height: 44px; border-radius: 10px;
-      background: var(--brand-light);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--brand-primary);
+    .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+    .hero-caption {
+      position: absolute; right: 0; bottom: -1%; text-align: right;
+      background: var(--paper); padding: 10px 0 4px 18px; line-height: 1.5;
     }
-    .fc-icon svg { width: 22px; height: 22px; }
-    .fc-label { font-size: 12px; color: var(--neutral-sub); font-weight: 500; }
-    .fc-value { font-size: 15px; font-weight: 800; color: var(--neutral-ink); }
+    .fc-label { font-size: 15px; color: var(--sub); }
+    .fc-value { font-size: 18px; font-weight: 700; color: var(--ink); }
+
+    /* 첫 화면 등장 */
+    .js .hero-title .ln > span { transform: translateY(105%); animation: lineUp 1.1s var(--ease) forwards; }
+    .js .hero-title .ln:nth-of-type(2) > span { animation-delay: 0.12s; }
+    .js .hero-title .ln:nth-of-type(3) > span { animation-delay: 0.24s; }
+    @keyframes lineUp { to { transform: none; } }
+    .js .hero-blob, .js .hero-photo { animation: settle 1.6s var(--ease) both; }
+    .js .hero-photo { animation-delay: 0.15s; }
+    @keyframes settle { from { opacity: 0; border-radius: 50%; transform: scale(0.94); } }
+    .js .hero-ring .ring-line { stroke-dasharray: 1; animation: draw 2s 0.2s var(--ease) both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .js .hero-lower, .js .hero-trust-badges, .js .hero-caption { animation: fade 1.1s 0.6s both; }
+    @keyframes fade { from { opacity: 0; } }
 
     /* =============================================
-       증상 빠른체크 배너
+       증상: 스크롤에 따라 글자가 채워지는 문장 + 큰 목록
        ============================================= */
-    .symptom-banner {
-      background: var(--brand-primary);
-      padding: 32px 0;
-    }
-    .symptom-banner-inner {
-      display: flex; align-items: center;
-      gap: 32px; flex-wrap: wrap;
-      justify-content: space-between;
-    }
+    .symptom-banner { background: var(--white); padding: var(--gap-section) 0; }
     .symptom-banner h2 {
-      font-size: 20px; font-weight: 800;
-      color: white; letter-spacing: -0.3px;
+      font-family: var(--serif); color: var(--indigo);
+      font-size: clamp(34px, 6vw, 88px); line-height: 1.32; letter-spacing: -0.055em;
+      text-align: center; max-width: 13em; margin: 0 auto clamp(64px, 8vw, 120px);
     }
-    .symptom-chips {
-      display: flex; gap: 10px; flex-wrap: wrap;
-    }
+    .symptom-banner h2 .w { opacity: var(--o, 1); }
+    .symptom-chips { border-top: 1px solid var(--line); }
     .symptom-chip {
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: white; font-size: 13px; font-weight: 600;
-      padding: 6px 14px; border-radius: 100px;
+      position: relative; display: block; border-bottom: 1px solid var(--line);
+      font-family: var(--serif); font-size: clamp(22px, 2.7vw, 38px); line-height: 1.4; letter-spacing: -0.04em;
+      color: var(--ink); padding: clamp(18px, 2vw, 28px) 0;
+      transition: padding-left 0.6s var(--ease), color 0.3s;
     }
+    .symptom-chip::before {
+      content: ''; position: absolute; left: 0; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+      border-radius: 50%; background: var(--bead); transform: scale(0); transition: transform 0.45s var(--ease);
+    }
+    .symptom-chip:hover, .symptom-chip:focus-visible { padding-left: 40px; color: var(--indigo); }
+    .symptom-chip:hover::before, .symptom-chip:focus-visible::before { transform: none; }
 
     /* =============================================
-       질환 소개 섹션
+       질환 소개
        ============================================= */
     .condition-tabs {
-      display: flex; gap: 0; border-bottom: 2px solid var(--neutral-line);
-      margin-bottom: 48px;
+      position: relative; display: flex; gap: clamp(24px, 4vw, 64px);
+      border-bottom: 1px solid var(--line); margin-top: clamp(56px, 7vw, 104px); overflow-x: clip;
     }
     .cond-tab {
-      padding: 14px 28px; font-size: 15px; font-weight: 700;
-      color: var(--neutral-sub); cursor: pointer;
-      border-bottom: 3px solid transparent;
-      margin-bottom: -2px; transition: var(--transition);
-      background: none; border-top: none; border-left: none; border-right: none;
-      min-height: 48px;
+      min-height: 64px; padding: 12px 0 20px; white-space: nowrap;
+      font-size: clamp(18px, 1.7vw, 24px); font-weight: 650; letter-spacing: -0.02em; color: var(--sub);
+      transition: color 0.3s;
     }
-    .cond-tab.active {
-      color: var(--brand-primary);
-      border-bottom-color: var(--brand-primary);
+    .cond-tab:hover, .cond-tab.active { color: var(--ink); }
+    .tab-bead {
+      position: absolute; left: 0; bottom: -7px; width: 13px; height: 13px; border-radius: 50%;
+      background: var(--bead); transform: translateX(var(--x, 0)); transition: transform 0.75s var(--ease);
+      pointer-events: none;
     }
-    .cond-tab:hover { color: var(--brand-primary); }
 
     .cond-panel { display: none; }
-    .cond-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-
-    .cond-tag {
-      display: inline-block; font-size: 12px; font-weight: 700;
-      padding: 4px 12px; border-radius: 4px;
-      background: var(--brand-light); color: var(--brand-primary);
-      margin-bottom: 12px;
+    .cond-panel.active {
+      display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: clamp(56px, 6vw, 96px);
+      padding-top: clamp(48px, 5vw, 80px);
     }
+    .cond-main { grid-column: 1 / 8; }
+    .cond-figure { grid-column: 8 / 13; align-self: center; justify-self: end; width: 100%; max-width: 540px; }
+    .cond-figure img { width: 100%; height: auto; }
+    .cond-tag { font-size: 17px; font-weight: 650; color: var(--indigo); }
     .cond-name {
-      font-size: 30px; font-weight: 800;
-      color: var(--neutral-ink); margin-bottom: 8px;
-      letter-spacing: -0.5px;
+      font-family: var(--serif); color: var(--indigo);
+      font-size: clamp(52px, 8vw, 120px); line-height: 1.2; letter-spacing: -0.06em;
     }
-    .cond-eng { font-size: 14px; color: var(--neutral-sub); margin-bottom: 24px; }
-    .cond-desc {
-      font-size: 15px; line-height: 1.8;
-      color: var(--neutral-body); margin-bottom: 28px;
-    }
-    /* 내부 링크: 질환 → 검사 안내 */
-    .cond-internal-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      color: var(--brand-primary); font-weight: 700;
-      font-size: 14px; margin-bottom: 28px;
-      transition: var(--transition);
-    }
-    .cond-internal-link:hover { gap: 10px; }
+    .cond-eng { font-size: 17px; color: var(--sub); margin-bottom: 32px; }
+    .cond-desc { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.85; max-width: 34em; margin-bottom: 20px; }
 
-    .symptom-list { display: flex; flex-direction: column; gap: 10px; }
-    .symptom-item {
-      display: flex; align-items: flex-start; gap: 10px;
-      background: var(--bg-gray);
-      border-radius: var(--radius-sm); padding: 14px 16px;
-      font-size: 14px; color: var(--neutral-body);
-      border-left: 3px solid var(--brand-primary);
-    }
-    .symptom-item svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--brand-primary); }
+    .symptom-list { grid-column: 1 / 6; align-self: start; background: var(--mist); border-radius: 28px; padding: clamp(12px, 1.4vw, 20px) clamp(24px, 2.6vw, 40px); }
+    .symptom-item { padding: 20px 0; font-weight: 600; color: var(--ink); line-height: 1.6; }
+    .symptom-item + .symptom-item { border-top: 1px solid var(--line); }
 
-    .cond-info-cards { display: flex; flex-direction: column; gap: 16px; }
-    .cond-info-card {
-      background: var(--white);
-      border: 1px solid var(--neutral-line);
-      border-radius: var(--radius-md); padding: 20px 24px;
-    }
-    .cond-info-card h4 {
-      font-size: 14px; font-weight: 700; color: var(--brand-primary);
-      margin-bottom: 8px;
-    }
-    .cond-info-card p { font-size: 14px; color: var(--neutral-body); line-height: 1.6; }
+    .cond-info-cards { grid-column: 7 / 13; align-self: start; }
+    .cond-info-card { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line); }
+    .cond-info-card:last-child { border-bottom: 1px solid var(--line); }
+    .cond-info-card h4 { font-size: 17px; font-weight: 700; line-height: 1.75; }
+
+    /* 선으로 그린 도해 */
+    .dg { fill: none; stroke: var(--indigo); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+    .dg .grid { stroke: var(--line); stroke-width: 1; }
+    .dg .hot { stroke: var(--bead); stroke-width: 2.6; }
+    .js .trace { clip-path: inset(-20px 100% -20px -20px); transition: clip-path 2s 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+    .js .visible .trace { clip-path: inset(-20px -20px -20px -20px); }
 
     /* =============================================
-       검사 안내 섹션
+       정밀 검사
        ============================================= */
-    .exam-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .exam-card {
-      background: var(--white);
-      border: 1px solid var(--neutral-line);
-      border-radius: var(--radius-md);
-      padding: 32px; position: relative;
-      transition: var(--transition);
-      overflow: hidden;
-    }
-    .exam-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--brand-primary), var(--brand-teal));
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.4s var(--ease);
-    }
-    .exam-card:hover::before { transform: scaleX(1); }
-    .exam-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--brand-accent);
-    }
-    .exam-icon {
-      width: 52px; height: 52px; border-radius: var(--radius-sm);
-      background: var(--brand-light);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 20px; color: var(--brand-primary);
-    }
-    .exam-icon svg { width: 26px; height: 26px; }
-    .exam-name {
-      font-size: 18px; font-weight: 800;
-      color: var(--neutral-ink); margin-bottom: 6px;
-    }
-    .exam-full-name {
-      font-size: 12px; color: var(--neutral-sub);
-      margin-bottom: 16px;
-    }
-    .exam-desc {
-      font-size: 14px; line-height: 1.7;
-      color: var(--neutral-body); margin-bottom: 20px;
-    }
-    .exam-targets { display: flex; gap: 6px; flex-wrap: wrap; }
-    .exam-target-chip {
-      font-size: 11px; font-weight: 700;
-      padding: 3px 10px; border-radius: 100px;
-      background: var(--brand-light); color: var(--brand-primary);
-    }
-    /* 내부 링크: 검사 안내 → FAQ */
-    .exam-faq-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      color: var(--brand-teal); font-weight: 700;
-      font-size: 13px; margin-top: 16px;
-      transition: var(--transition);
-    }
-    .exam-faq-link:hover { gap: 10px; }
+    #examination { background: var(--white); }
+    .exam-layout, .faq-layout { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 104px); align-items: start; }
+    .sticky { position: sticky; top: 112px; }
+    .sticky .section-title { font-size: clamp(32px, 3.7vw, 54px); margin-top: 20px; }
+    .exam-card { border-top: 1px solid var(--line); padding: 32px 0 clamp(56px, 6vw, 88px); }
+    .exam-card:last-child { padding-bottom: 0; }
+    .exam-figure { margin-bottom: 36px; background: var(--paper); border-radius: 28px; padding: clamp(20px, 3vw, 44px); }
+    .exam-figure.photo { position: relative; padding: 0; overflow: hidden; }
+    .exam-figure img { width: 100%; height: auto; }
+    .exam-figure .strip { width: 100%; padding: clamp(14px, 1.6vw, 24px) clamp(20px, 3vw, 44px) clamp(16px, 2vw, 28px); }
+    .exam-figure .overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .exam-figure .overlay .hot { stroke-width: 6; }
+    .exam-name { font-family: var(--serif); font-size: clamp(28px, 3vw, 44px); letter-spacing: -0.045em; line-height: 1.35; }
+    .exam-full-name { color: var(--sub); margin-bottom: 20px; }
+    .exam-desc { max-width: 36em; margin-bottom: 20px; }
+    .exam-targets { display: flex; flex-wrap: wrap; font-weight: 650; color: var(--indigo); }
+    .exam-target-chip + .exam-target-chip::before { content: ''; display: inline-block; width: 1px; height: 0.8em; background: currentColor; opacity: 0.4; margin: 0 14px; }
+    .exam-faq-link { margin-top: 14px; }
 
     /* =============================================
-       치료 프로세스 STEP
+       치료 과정: 흔들리던 파형이 수평으로
        ============================================= */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      position: relative;
-    }
-    .process-grid::before {
-      content: '';
-      position: absolute; top: 44px; left: 10%; right: 10%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--brand-primary), var(--brand-teal));
-      opacity: 0.3; z-index: 0;
-    }
-    .process-item {
-      display: flex; flex-direction: column;
-      align-items: center; text-align: center;
-      padding: 0 16px;
-      position: relative; z-index: 1;
-    }
-    .process-num {
-      width: 88px; height: 88px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--brand-primary), var(--brand-teal));
-      color: white; font-size: 28px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 24px rgba(27,79,216,0.3);
-      transition: var(--transition);
-    }
-    .process-item:hover .process-num {
-      transform: scale(1.08);
-      box-shadow: 0 12px 32px rgba(27,79,216,0.4);
-    }
-    .process-title {
-      font-size: 17px; font-weight: 800;
-      color: var(--neutral-ink); margin-bottom: 10px;
-    }
-    .process-desc {
-      font-size: 13px; color: var(--neutral-sub);
-      line-height: 1.6;
-    }
+    .wave { position: relative; margin: clamp(48px, 6vw, 88px) 0 clamp(28px, 3vw, 44px); }
+    .wave svg { width: 100%; height: auto; overflow: visible; }
+    .wave path { fill: none; stroke: var(--indigo); stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .wave .base { stroke: rgba(27, 33, 64, 0.28); stroke-width: 1; }
+    .wave .run { clip-path: inset(-20% calc(100% - var(--p, 1) * 100%) -20% -1%); }
+    .wave-bead { position: absolute; left: 100%; top: 50%; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: var(--bead); }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 48px); }
+    .process-num { font-family: var(--serif); font-size: 20px; color: var(--indigo); line-height: 1.4; }
+    .process-title { font-family: var(--serif); font-size: clamp(26px, 2.5vw, 36px); letter-spacing: -0.045em; line-height: 1.4; margin-bottom: 14px; }
 
     /* =============================================
-       신뢰 지표 / 수치
+       선택하는 이유
        ============================================= */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 2px; background: rgba(255,255,255,0.1);
-      border-radius: var(--radius-lg); overflow: hidden;
-    }
-    .stat-item {
-      background: rgba(255,255,255,0.08);
-      padding: 40px 24px; text-align: center;
-      transition: var(--transition);
-    }
-    .stat-item:hover { background: rgba(255,255,255,0.15); }
-    .stat-num {
-      font-size: 44px; font-weight: 900; color: white;
-      letter-spacing: -1px; line-height: 1;
-      margin-bottom: 8px;
-    }
-    .stat-num span { font-size: 24px; }
-    .stat-label { font-size: 14px; color: rgba(255,255,255,0.7); font-weight: 600; }
+    .stats-section { background: var(--deep); color: #C9D2EE; overflow: hidden; }
+    .stats-section .section-title { color: var(--white); max-width: 12em; }
+    .stats-grid { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: repeat(3, auto); column-gap: clamp(32px, 6vw, 104px); margin-top: clamp(56px, 7vw, 104px); }
+    .stat-item { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+    .stat-item:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+    .stat-num { font-family: var(--serif); color: var(--white); font-size: clamp(44px, 4.8vw, 72px); line-height: 1.15; letter-spacing: -0.05em; white-space: nowrap; }
+    .stat-num span { font-size: 0.5em; margin-left: 0.08em; letter-spacing: -0.02em; }
+    .stat-label { font-size: 18px; font-weight: 550; text-align: right; }
+    .stat-item:first-child { grid-row: 1 / 4; display: block; border: 0; padding: 0; align-self: end; }
+    .stat-item:first-child .stat-num { font-size: clamp(132px, 22vw, 340px); line-height: 0.95; letter-spacing: -0.07em; margin-left: -0.04em; }
+    .stat-item:first-child .stat-num span { font-size: 0.38em; }
+    .stat-item:first-child .stat-label { text-align: left; font-size: 20px; margin-top: 20px; }
 
     /* =============================================
-       FAQ 섹션
+       FAQ
        ============================================= */
-    .faq-list { display: flex; flex-direction: column; gap: 12px; }
-    .faq-item {
-      border: 1px solid var(--neutral-line);
-      border-radius: var(--radius-md); overflow: hidden;
-      transition: var(--transition);
-    }
-    .faq-item:hover { border-color: var(--brand-accent); }
-    .faq-item.open { border-color: var(--brand-primary); }
-
+    .faq-cols { border-top: 1px solid var(--ink); }
+    .faq-item { border-bottom: 1px solid var(--line); }
     .faq-question {
-      width: 100%; text-align: left;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding: 20px 24px;
-      background: white; cursor: pointer;
-      font-size: 15px; font-weight: 700;
-      color: var(--neutral-ink); border: none;
-      min-height: 64px; /* 터치 타겟 44px+ 충족 */
+      width: 100%; min-height: 84px; padding: 24px 0; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      font-size: clamp(18px, 1.5vw, 21px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.5; color: var(--ink);
+      transition: color 0.3s;
     }
-    .faq-question:hover { background: var(--brand-light); }
-    .faq-item.open .faq-question { background: var(--brand-light); color: var(--brand-primary); }
-    .faq-icon {
-      width: 24px; height: 24px; flex-shrink: 0;
-      border-radius: 50%; background: var(--neutral-line);
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.3s var(--ease), background 0.3s;
-    }
-    .faq-icon svg { width: 12px; height: 12px; stroke: var(--neutral-sub); stroke-width: 2.5; }
-    .faq-item.open .faq-icon {
-      transform: rotate(180deg);
-      background: var(--brand-primary);
-    }
-    .faq-item.open .faq-icon svg { stroke: white; }
-
-    .faq-answer {
-      max-height: 0; overflow: hidden;
-      transition: max-height 0.4s var(--ease);
-    }
-    .faq-answer-inner {
-      padding: 0 24px 24px;
-      font-size: 14px; line-height: 1.8;
-      color: var(--neutral-body);
-    }
-    /* 내부 링크: FAQ → 질환 소개 */
-    .faq-internal-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      color: var(--brand-primary); font-weight: 700;
-      font-size: 13px; margin-top: 12px;
-      transition: var(--transition);
-    }
-    .faq-internal-link:hover { gap: 10px; }
+    .faq-question:hover, .faq-item.open .faq-question { color: var(--indigo); }
+    .faq-icon { position: relative; width: 20px; height: 20px; flex-shrink: 0; }
+    .faq-icon::before, .faq-icon::after { content: ''; position: absolute; left: 0; top: 9px; width: 20px; height: 2px; background: currentColor; transition: transform 0.45s var(--ease); }
+    .faq-icon::after { transform: rotate(90deg); }
+    .faq-item.open .faq-icon::after { transform: none; }
+    .faq-answer { max-height: 0; overflow: hidden; visibility: hidden; transition: max-height 0.5s var(--ease), visibility 0s 0.5s; }
+    .faq-item.open .faq-answer { visibility: visible; transition: max-height 0.5s var(--ease); }
+    .faq-answer-inner { padding: 0 44px 32px 0; max-width: 40em; }
+    .faq-answer-inner .text-link { display: flex; width: fit-content; margin-top: 8px; }
 
     /* =============================================
-       내원 안내 / 지도
+       블로그
        ============================================= */
-    .access-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 56px; align-items: start;
-    }
-    .info-block { margin-bottom: 32px; }
-    .info-block h3 {
-      font-size: 14px; font-weight: 700; color: var(--brand-primary);
-      text-transform: uppercase; letter-spacing: 1.5px;
-      margin-bottom: 12px;
-    }
-    .info-block p, .info-block address {
-      font-size: 16px; color: var(--neutral-ink);
-      font-style: normal; line-height: 1.7;
-    }
-    .info-block strong { font-weight: 800; }
-
-    .hours-table { width: 100%; }
-    .hours-table tr { border-bottom: 1px solid var(--neutral-line); }
-    .hours-table tr:last-child { border-bottom: none; }
-    .hours-table td {
-      padding: 10px 0; font-size: 14px;
-      color: var(--neutral-body);
-    }
-    .hours-table td:first-child { font-weight: 700; color: var(--neutral-ink); width: 100px; }
-    .hours-table .closed { color: #EF4444; }
-
-    .map-placeholder {
-      position: relative;
-      background: var(--bg-gray);
-      border: 1px solid var(--neutral-line);
-      border-radius: var(--radius-lg);
-      height: 320px;
-      overflow: hidden;
-    }
-    .map-placeholder iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .map-placeholder .map-info-card {
-      position: absolute;
-      left: 16px;
-      bottom: 16px;
-      max-width: calc(100% - 32px);
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(4px);
-      border: 1px solid var(--neutral-line);
-      border-radius: var(--radius-md, 12px);
-      padding: 14px 16px;
-      display: flex; flex-direction: column;
-      align-items: flex-start; gap: 10px;
-      color: var(--neutral-sub);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    }
-    .map-placeholder .map-info-card p { font-size: 14px; line-height: 1.6; margin: 0; }
-    .map-placeholder .map-info-card a {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 13px; font-weight: 700;
-      color: var(--brand-primary);
-      background: var(--brand-light);
-      padding: 8px 16px; border-radius: 100px;
-      transition: var(--transition);
-      min-height: 44px;
-    }
-    .map-placeholder .map-info-card a:hover { background: var(--brand-primary); color: white; }
-
-    /* NAP 블록 (네이버 NAP 일관성) */
-    .nap-block {
-      background: var(--white); border: 1px solid var(--neutral-line);
-      border-radius: var(--radius-md); padding: 24px;
-      margin-top: 24px;
-    }
-    .nap-row {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 10px 0; border-bottom: 1px solid var(--neutral-line);
-    }
-    .nap-row:last-child { border-bottom: none; }
-    .nap-icon { color: var(--brand-primary); flex-shrink: 0; margin-top: 2px; }
-    .nap-icon svg { width: 18px; height: 18px; }
-    .nap-text { font-size: 15px; color: var(--neutral-ink); line-height: 1.5; }
-    .nap-text strong { font-weight: 700; }
+    .blog-cta-section { background: var(--mist); padding: clamp(56px, 6vw, 88px) 0; }
+    .blog-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px 64px; flex-wrap: wrap; }
+    .blog-cta-text h2 { font-family: var(--serif); font-size: clamp(27px, 2.9vw, 42px); letter-spacing: -0.045em; line-height: 1.35; margin-bottom: 10px; }
 
     /* =============================================
-       블로그 CTA 섹션 (네이버 블로그 연동)
+       내원 안내
        ============================================= */
-    .blog-cta-section {
-      background: linear-gradient(135deg, #F0F7FF 0%, #E6F7F8 100%);
-      border-top: 1px solid var(--neutral-line);
+    #access { background: var(--white); }
+    .access-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 104px); margin-top: clamp(56px, 6vw, 96px); }
+    .nap-row { padding: 22px 0; border-top: 1px solid var(--line); color: var(--text); }
+    .nap-row:first-of-type { padding-top: 0; border-top: 0; }
+    .nap-text strong { font-size: 16px; color: var(--indigo); }
+    .nap-text [itemprop="streetAddress"] { font-size: 19px; font-weight: 600; color: var(--ink); }
+    #access-phone { font-family: var(--serif); font-size: clamp(34px, 3.4vw, 50px); line-height: 1.35; letter-spacing: -0.04em; color: var(--ink); }
+    #access-phone:hover { color: var(--indigo); }
+    .hours-title { font-size: 16px; font-weight: 700; color: var(--indigo); margin: 12px 0 4px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .hours-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .hours-table td { padding: 11px 0; font-size: 18px; color: var(--ink); }
+    .hours-table tr + tr { border-top: 1px solid rgba(27, 33, 64, 0.08); }
+    .hours-table td:last-child { text-align: right; font-weight: 650; }
+    .hours-table .closed { color: #B2441B; }
+
+    .map-placeholder { position: relative; height: 100%; min-height: 520px; border-radius: 28px; overflow: hidden; background: var(--mist); }
+    .map-placeholder iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(0.55); }
+    .map-info-card {
+      position: absolute; left: 20px; bottom: 28px; max-width: calc(100% - 40px);
+      background: var(--white); border-radius: 20px; padding: 24px 28px 18px; line-height: 1.6;
     }
-    .blog-cta-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 32px; flex-wrap: wrap;
-    }
-    .blog-cta-text h2 {
-      font-size: 22px; font-weight: 800;
-      color: var(--neutral-ink); margin-bottom: 8px;
-    }
-    .blog-cta-text p { font-size: 15px; color: var(--neutral-sub); }
-    .blog-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #03C75A; /* 네이버 그린 */
-      color: white; font-size: 15px; font-weight: 700;
-      padding: 14px 28px; border-radius: var(--radius-sm);
-      transition: var(--transition); white-space: nowrap;
-      min-height: 48px;
-    }
-    .blog-btn:hover { background: #02b050; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(3,199,90,0.3); }
-    .blog-btn svg { width: 20px; height: 20px; fill: white; }
 
     /* =============================================
-       CTA 배너 (하단)
+       하단 예약 안내
        ============================================= */
-    .cta-band {
-      background: linear-gradient(135deg, #1B4FD8 0%, #0EA5B0 100%);
-      padding: 64px 0;
-      text-align: center;
-    }
-    .cta-band h2 {
-      font-size: clamp(24px, 4vw, 36px);
-      font-weight: 900; color: white;
-      letter-spacing: -0.5px; margin-bottom: 16px;
-    }
-    .cta-band p {
-      font-size: 17px; color: rgba(255,255,255,0.8);
-      margin-bottom: 36px;
-    }
-    .cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .cta-band { position: relative; overflow: hidden; background: var(--sky); padding: clamp(112px, 14vw, 208px) 0; text-align: center; color: var(--ink); }
+    .cta-band .horizon { position: absolute; left: 50%; top: 50%; width: min(1180px, 150vw); max-width: none; transform: translate(-50%, -50%); overflow: visible; }
+    .cta-band .container { position: relative; }
+    .cta-band h2 { font-family: var(--serif); color: var(--indigo); font-size: clamp(34px, 5.4vw, 80px); line-height: 1.3; letter-spacing: -0.055em; max-width: 11em; margin: 0 auto 24px; }
+    .cta-band p { font-size: clamp(17px, 1.4vw, 20px); margin-bottom: 40px; }
 
     /* =============================================
        푸터
        ============================================= */
-    footer {
-      background: #0D1B3E; color: rgba(255,255,255,0.6);
-      padding: 56px 0 32px;
-    }
-    .footer-top {
-      display: grid; grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 48px; margin-bottom: 48px;
-      padding-bottom: 48px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .footer-brand h3 {
-      font-size: 17px; font-weight: 800;
-      color: white; margin-bottom: 12px;
-    }
-    .footer-brand p {
-      font-size: 14px; line-height: 1.8;
-      margin-bottom: 20px;
-    }
-    .footer-social { display: flex; gap: 10px; }
-    .social-btn {
-      width: 36px; height: 36px; border-radius: 8px;
-      background: rgba(255,255,255,0.1);
-      display: flex; align-items: center; justify-content: center;
-      transition: var(--transition);
-    }
-    .social-btn:hover { background: var(--brand-primary); }
-    .social-btn svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.7); }
-
-    .footer-col h4 {
-      font-size: 13px; font-weight: 700; color: white;
-      text-transform: uppercase; letter-spacing: 1.5px;
-      margin-bottom: 16px;
-    }
-    .footer-links { display: flex; flex-direction: column; gap: 10px; }
-    .footer-links a {
-      font-size: 14px; color: rgba(255,255,255,0.6);
-      transition: var(--transition);
-    }
-    .footer-links a:hover { color: white; }
-
-    .footer-bottom {
-      display: flex; align-items: center;
-      justify-content: space-between; flex-wrap: wrap; gap: 16px;
-    }
-    .footer-bottom p { font-size: 13px; }
-    /* 메인 병원 사이트 링크 (도메인 신뢰도 E-E-A-T 공유) */
-    .main-site-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 13px; color: rgba(255,255,255,0.6);
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 6px 14px; border-radius: 100px;
-      transition: var(--transition);
-    }
-    .main-site-link:hover { color: white; border-color: rgba(255,255,255,0.5); }
+    footer { background: var(--ink); color: #B4BCD6; padding: clamp(64px, 7vw, 104px) 0 40px; }
+    .footer-top { display: grid; grid-template-columns: 6fr 3fr 3fr; gap: 48px 24px; padding-bottom: clamp(56px, 6vw, 88px); }
+    .footer-brand h3 { font-family: var(--serif); font-size: clamp(28px, 3vw, 44px); letter-spacing: -0.045em; line-height: 1.3; color: var(--white); margin-bottom: 18px; }
+    .footer-col h4 { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .footer-links { display: flex; flex-direction: column; align-items: flex-start; }
+    .footer-links a { padding: 6px 0; }
+    footer a { transition: color 0.3s; }
+    footer a:hover { color: var(--white); }
+    .footer-bottom { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: 28px 72px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 15px; }
+    .main-site-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 
     /* =============================================
-       스크롤 애니메이션
+       등장 모션 / 맨 위로
        ============================================= */
-    .reveal {
-      opacity: 0; transform: translateY(28px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-    }
-    .reveal.visible { opacity: 1; transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .js .reveal.visible { opacity: 1; transform: none; }
 
-    /* 스크롤 상단 이동 버튼 */
     #back-to-top {
-      position: fixed; bottom: 32px; right: 32px;
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--brand-primary); color: white;
-      border: none; cursor: pointer;
+      position: fixed; right: 24px; bottom: 24px; z-index: 8000; width: 52px; height: 52px; border-radius: 50%;
+      background: var(--white); border: 1px solid var(--line); color: var(--ink);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 16px rgba(27,79,216,0.4);
-      opacity: 0; pointer-events: none;
-      transition: var(--transition); z-index: 8000;
+      opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, background-color 0.3s, color 0.3s;
     }
-    #back-to-top.visible { opacity: 1; pointer-events: auto; }
-    #back-to-top:hover { transform: translateY(-4px); background: var(--brand-dark); }
-    #back-to-top svg { width: 20px; height: 20px; stroke: white; stroke-width: 2.5; }
+    #back-to-top.visible { opacity: 1; visibility: visible; }
+    #back-to-top:hover { background: var(--ink); color: var(--white); }
+    #back-to-top svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; }
 
     /* =============================================
-       반응형 레이아웃
+       반응형
        ============================================= */
+    @media (max-width: 1240px) {
+      .header-phone { display: none; }
+    }
     @media (max-width: 1024px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-image-wrap { display: none; }
-      .exam-grid { grid-template-columns: repeat(2, 1fr); }
-      .process-grid { grid-template-columns: repeat(2, 1fr); }
-      .process-grid::before { display: none; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-top { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 768px) {
-      section { padding: 72px 0; }
-      nav.main-nav { display: none; }
-      .header-cta .header-phone { display: none; }
-      .header-cta .btn { display: none; }
+      .main-nav, .header-cta { display: none; }
+      .header-inner { grid-template-columns: 1fr auto; }
       #mobile-menu-btn { display: flex; }
-      .hero-section { padding-top: 110px; }
-      .hero-title { font-size: 30px; }
-      .hero-cta { flex-direction: column; }
-      .symptom-banner-inner { flex-direction: column; gap: 16px; }
-      .cond-panel.active { grid-template-columns: 1fr; gap: 32px; }
-      .condition-tabs { overflow-x: auto; }
-      .cond-tab { white-space: nowrap; padding: 12px 20px; }
-      .exam-grid { grid-template-columns: 1fr; }
-      .process-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .access-grid { grid-template-columns: 1fr; }
-      .blog-cta-inner { flex-direction: column; }
-      .footer-top { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; text-align: center; }
-      .cta-buttons { flex-direction: column; align-items: center; }
+
+      .hero-grid { min-height: 0; padding-top: 112px; }
+      .hero-content, .hero-intro { display: contents; }
+      .hero-title { font-size: clamp(34px, 10.2vw, 96px); position: relative; z-index: 2; }
+      .hero-title .ln:nth-of-type(3) { padding-left: 0; }
+      .hero-image-wrap { order: 1; position: relative; inset: auto; right: auto; top: auto; width: min(88%, 520px); margin: 32px 0 104px auto; }
+      .hero-caption { bottom: auto; top: calc(100% + 16px); padding: 0; background: none; }
+      .hero-lower { order: 2; padding: 12px 0 40px; margin: 0; }
+      .hero-trust-badges { order: 3; }
+
+      .section-head { grid-template-columns: 1fr; gap: 12px; }
+      .section-head .label { padding-top: 0; }
+      .exam-layout, .faq-layout, .access-grid { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+      .cond-main, .symptom-list, .cond-info-cards { grid-column: 1 / -1; }
+      .cond-figure { grid-column: 1 / -1; justify-self: center; max-width: 400px; }
+      .process-grid { grid-template-columns: 1fr 1fr; row-gap: 48px; }
+      .map-placeholder { height: 520px; }
+    }
+    @media (max-width: 640px) {
+      #site-header { height: 72px; }
+      .logo-img { height: 26px; }
+      .hero-grid { padding-top: 96px; }
+      .hero-cta, .hero-cta .btn { width: 100%; }
+      .hero-trust-badges { grid-template-columns: 1fr; border: 0; }
+      .trust-badge { border-top: 1px solid var(--line); padding: 16px 0; }
+      .hero-trust-badges { padding-bottom: 24px; }
+      .condition-tabs { justify-content: space-between; gap: 12px; }
+      .cond-tab { font-size: 17px; }
+      .cond-info-card { grid-template-columns: 1fr; gap: 4px; }
+      .cond-figure { max-width: 340px; }
+      .exam-figure, .symptom-list, .map-placeholder { border-radius: 20px; }
+      .process-grid { grid-template-columns: 1fr; row-gap: 36px; }
+      .stats-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+      .stat-item:first-child { grid-row: auto; padding-bottom: 48px; }
+      .faq-answer-inner { padding-right: 0; }
+      .blog-cta-inner .btn { width: 100%; padding: 0 16px; }
+      .map-placeholder { height: 460px; min-height: 0; }
+      .map-info-card { left: 12px; max-width: calc(100% - 24px); padding: 18px 20px 12px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      #back-to-top { right: 16px; bottom: 16px; }
     }
 
-    @media (max-width: 480px) {
-      .hero-trust-badges { flex-direction: column; }
-      .process-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-      .hero-floating-card { display: none; }
+    /* 움직임에 민감한 방문자: 모든 모션 정지 */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal, .js .hero-title .ln > span { opacity: 1; transform: none; }
+      .js .trace { clip-path: none; }
     }
   </style>
 </head>
@@ -1150,7 +811,7 @@
           <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.01z"/></svg>
           0507-1426-5075
         </a>
-        <a href="tel:0507-1426-5075" class="btn btn-primary" id="header-cta-btn">예약 상담</a>
+        <a href="tel:0507-1426-5075" class="btn btn-ink" id="header-cta-btn">예약 상담</a>
       </div>
 
       <button id="mobile-menu-btn" aria-label="모바일 메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
@@ -1182,18 +843,18 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <div class="badge">
-              <span class="badge-dot" aria-hidden="true"></span>
+            <div class="label">
               마곡 어지럼증 전문 클리닉
             </div>
 
             <!-- h1: 페이지당 1개, 핵심 키워드(마곡 어지럼증) 포함 -->
             <h1 class="hero-title" id="hero-title">
-              마곡 <span class="highlight">어지럼증</span>,<br>
-              원인부터 치료까지<br>
-              정확하게 해결합니다
+              <span class="ln"><span>마곡 어지럼증,</span></span>
+              <span class="ln"><span>원인부터 치료까지</span></span>
+              <span class="ln"><span>정확하게 해결합니다</span></span>
             </h1>
 
+            <div class="hero-lower"><div>
             <p class="hero-desc">
               <!-- 네이버 SEO: 키워드 자연 반복 (마곡 어지럼증, 이석증, 전정신경염, 메니에르병) -->
               마곡코엔이비인후과는 <strong>전정기능검사</strong>와 <strong>청력검사</strong>를 통해
@@ -1201,32 +862,36 @@
             </p>
 
             <div class="hero-cta">
-              <a href="tel:0507-1426-5075" class="btn btn-primary" id="hero-cta-phone">
+              <a href="tel:0507-1426-5075" class="btn btn-ink" id="hero-cta-phone">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.01z"/></svg>
                 진료 문의하기
               </a>
-              <a href="#conditions" class="btn btn-outline" id="hero-cta-learn">
+              <a href="#conditions" class="btn btn-line" id="hero-cta-learn">
                 어지럼증 원인 알아보기
               </a>
             </div>
 
+            </div></div>
+
             <div class="hero-trust-badges">
-              <div class="trust-badge blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div class="trust-badge">
                 VNG 정밀 검사 보유
               </div>
-              <div class="trust-badge teal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              <div class="trust-badge">
                 이석증 당일 치료
               </div>
-              <div class="trust-badge green">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+              <div class="trust-badge">
                 이비인후과 전문의
               </div>
             </div>
           </div>
 
           <div class="hero-image-wrap" aria-hidden="true">
+            <svg class="hero-ring" viewBox="0 0 700 700" aria-hidden="true">
+              <circle class="ring-line" cx="350" cy="350" r="348" fill="none" stroke="#33429A" stroke-width="1.4" pathLength="1" transform="rotate(90 350 350)"/>
+            </svg>
+            <div class="hero-blob"></div>
+            <div class="hero-photo">
             <img
               src="magok-dizziness-clinic-vng.png"
               alt="마곡 어지럼증 검사 VNG 비디오안진검사 장비"
@@ -1235,10 +900,11 @@
               fetchpriority="high"
               width="560" height="460"
             >
-            <div class="hero-floating-card" aria-hidden="true">
-              <div class="fc-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
+            </div>
+            <svg class="hero-ring" viewBox="0 0 700 700" aria-hidden="true">
+              <g id="hero-bead"><circle cx="350" cy="698" r="13" fill="#E8732A"/></g>
+            </svg>
+            <div class="hero-caption">
               <div>
                 <div class="fc-label">15년 어지럼 임상 경력</div>
                 <div class="fc-value">대표원장 고동언</div>
@@ -1271,10 +937,11 @@
          질환 소개 섹션 (이석증 / 전정신경염 / 메니에르병)
          h2/h3 계층 구조로 각 질환을 개별 주제로 인식
          ============================================ -->
-    <section id="conditions" class="bg-gray" aria-labelledby="conditions-title">
+    <section id="conditions" aria-labelledby="conditions-title">
       <div class="container">
-        <div class="reveal">
-          <div class="badge">어지럼증 질환 소개</div>
+        <div class="section-head reveal">
+          <div class="label">어지럼증 질환 소개</div>
+          <div>
           <h2 class="section-title" id="conditions-title">
             마곡 어지럼증의 원인,<br>정확한 진단이 먼저입니다
           </h2>
@@ -1283,6 +950,7 @@
             마곡 어지럼증은 원인 질환에 따라 치료법이 완전히 다릅니다.
             이석증·전정신경염·메니에르병을 정확히 감별해야 올바른 치료가 시작됩니다.
           </p>
+          </div>
         </div>
 
         <!-- 탭 내비게이션 -->
@@ -1296,11 +964,12 @@
           <button class="cond-tab" id="tab-meniere" role="tab" aria-selected="false" aria-controls="panel-meniere">
             메니에르병
           </button>
+          <span class="tab-bead" aria-hidden="true"></span>
         </div>
 
         <!-- 이석증 패널 -->
         <div class="cond-panel active" id="panel-bppv" role="tabpanel" aria-labelledby="tab-bppv">
-          <div class="reveal">
+          <div class="cond-main reveal">
             <div class="cond-tag">가장 흔한 마곡 어지럼증</div>
             <h3 class="cond-name">이석증</h3>
             <p class="cond-eng">양성돌발성체위성현훈 (BPPV)</p>
@@ -1312,44 +981,43 @@
               이석정복술(에플리 수기)로 대부분 빠르게 호전되는 <strong>이석증</strong>은
               재발률이 30~50%이므로, 재발 시 즉시 재방문이 중요합니다.
             </p>
-            <!-- 내부 링크: 질환 소개 → 검사 안내 -->
-            <a href="#examination" class="cond-internal-link" id="bppv-to-exam">
-              이석증 검사 방법 알아보기 →
+            <!-- 내부 링크: 질환 소개 <span class="arr">→</span> 검사 안내 -->
+            <a href="#examination" class="text-link cond-internal-link" id="bppv-to-exam">
+              이석증 검사 방법 알아보기 <span class="arr">→</span>
             </a>
-            <div class="symptom-list" role="list">
+          </div>
+          <div class="cond-figure reveal" aria-hidden="true">
+            <img src="images/inner-ear-bppv.webp" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+            <div class="symptom-list reveal" role="list">
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 머리를 돌리거나 눕고 일어날 때 갑자기 빙글 도는 느낌
               </div>
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 어지럼증이 1분 이내에 가라앉음
               </div>
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 이명·청력 변화는 대부분 없음
               </div>
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 특정 자세에서만 반복적으로 발생
               </div>
             </div>
-          </div>
           <div class="cond-info-cards reveal">
             <div class="cond-info-card">
-              <h4>💡 원인</h4>
+              <h4><span class="emoji" aria-hidden="true">💡</span> 원인</h4>
               <p>귀 속 이석(탄산칼슘 결정)이 반고리관으로 이동. 노화, 두부 외상, 귀 수술 후 발생 가능.</p>
             </div>
             <div class="cond-info-card">
-              <h4>🔬 진단 방법</h4>
+              <h4><span class="emoji" aria-hidden="true">🔬</span> 진단 방법</h4>
               <p>Dix-Hallpike 검사 + VNG 비디오안진검사로 이석증 유형(후반고리관/수평반고리관) 감별.</p>
             </div>
             <div class="cond-info-card">
-              <h4>✅ 치료</h4>
+              <h4><span class="emoji" aria-hidden="true">✅</span> 치료</h4>
               <p>이석정복술(에플리 수기 · 시몬트 수기) — 1~3회 시술로 80~90% 호전. 당일 치료 가능.</p>
             </div>
             <div class="cond-info-card">
-              <h4>⚠️ 주의사항</h4>
+              <h4><span class="emoji" aria-hidden="true">⚠️</span> 주의사항</h4>
               <p>재발률 30~50%. 고령, 골다공증, 비타민D 결핍 시 재발 위험 증가. 치료 후 추적 관찰 권장.</p>
             </div>
           </div>
@@ -1357,7 +1025,7 @@
 
         <!-- 전정신경염 패널 -->
         <div class="cond-panel" id="panel-vn" role="tabpanel" aria-labelledby="tab-vn">
-          <div class="reveal">
+          <div class="cond-main reveal">
             <div class="cond-tag">수일간 지속되는 어지럼증</div>
             <h3 class="cond-name">전정신경염</h3>
             <p class="cond-eng">Vestibular Neuritis</p>
@@ -1368,43 +1036,42 @@
               이석증과 달리 <strong>전정신경염</strong>은 이명이나 청력 변화 없이
               수일~수주간 어지럼증이 지속되며, 전정재활운동이 회복에 중요합니다.
             </p>
-            <a href="#examination" class="cond-internal-link" id="vn-to-exam">
-              전정신경염 감별 검사 알아보기 →
+            <a href="#examination" class="text-link cond-internal-link" id="vn-to-exam">
+              전정신경염 감별 검사 알아보기 <span class="arr">→</span>
             </a>
-            <div class="symptom-list" role="list">
+          </div>
+          <div class="cond-figure reveal" aria-hidden="true">
+            <img src="images/inner-ear-vn.webp" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+            <div class="symptom-list reveal" role="list">
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 갑자기 시작된 심한 회전성 어지럼증
               </div>
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 심한 구역·구토 동반
               </div>
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 수일~수주간 어지럼증 지속
               </div>
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 이명·청력 저하는 없음
               </div>
             </div>
-          </div>
           <div class="cond-info-cards reveal">
             <div class="cond-info-card">
-              <h4>💡 원인</h4>
+              <h4><span class="emoji" aria-hidden="true">💡</span> 원인</h4>
               <p>헤르페스 등 바이러스 감염으로 전정신경 염증 발생. 감기 후 발병하는 경우 多.</p>
             </div>
             <div class="cond-info-card">
-              <h4>🔬 진단 방법</h4>
+              <h4><span class="emoji" aria-hidden="true">🔬</span> 진단 방법</h4>
               <p>VNG 비디오안진검사 + 회전의자검사로 전정 기능 저하 측 확인. 뇌MRI로 중추성 감별 필요.</p>
             </div>
             <div class="cond-info-card">
-              <h4>✅ 치료</h4>
+              <h4><span class="emoji" aria-hidden="true">✅</span> 치료</h4>
               <p>급성기: 전정억제제·스테로이드 투여. 회복기: 전정재활운동으로 뇌의 보상 능력 강화.</p>
             </div>
             <div class="cond-info-card">
-              <h4>⚠️ 주의사항</h4>
+              <h4><span class="emoji" aria-hidden="true">⚠️</span> 주의사항</h4>
               <p>뇌졸중·소뇌경색과 증상 유사. 언어장애·안면마비·복시 동반 시 즉시 응급실 이용.</p>
             </div>
           </div>
@@ -1412,7 +1079,7 @@
 
         <!-- 메니에르병 패널 -->
         <div class="cond-panel" id="panel-meniere" role="tabpanel" aria-labelledby="tab-meniere">
-          <div class="reveal">
+          <div class="cond-main reveal">
             <div class="cond-tag">반복 발작 + 청력 저하</div>
             <h3 class="cond-name">메니에르병</h3>
             <p class="cond-eng">Ménière's Disease</p>
@@ -1424,43 +1091,42 @@
               조기 치료를 받지 않으면 <strong>메니에르병</strong>이 진행될수록 청력 저하가 고착화될 수 있어
               빠른 진단과 지속 관리가 중요합니다.
             </p>
-            <a href="#examination" class="cond-internal-link" id="meniere-to-exam">
-              메니에르병 정밀 검사 알아보기 →
+            <a href="#examination" class="text-link cond-internal-link" id="meniere-to-exam">
+              메니에르병 정밀 검사 알아보기 <span class="arr">→</span>
             </a>
-            <div class="symptom-list" role="list">
+          </div>
+          <div class="cond-figure reveal" aria-hidden="true">
+            <img src="images/inner-ear-meniere.webp" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+            <div class="symptom-list reveal" role="list">
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 20분~수 시간 지속되는 어지럼증 발작
               </div>
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 한쪽 귀의 변동성 난청
               </div>
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 이명(삐~, 웅웅 소리) + 이충만감
               </div>
               <div class="symptom-item" role="listitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/></svg>
                 반복 발작으로 청력 저하 진행
               </div>
             </div>
-          </div>
           <div class="cond-info-cards reveal">
             <div class="cond-info-card">
-              <h4>💡 원인</h4>
+              <h4><span class="emoji" aria-hidden="true">💡</span> 원인</h4>
               <p>내이 내림프액 조절 이상(내림프 수종). 정확한 기전은 연구 중. 스트레스·염분 섭취 악화 요인.</p>
             </div>
             <div class="cond-info-card">
-              <h4>🔬 진단 방법</h4>
+              <h4><span class="emoji" aria-hidden="true">🔬</span> 진단 방법</h4>
               <p>순음청력검사 + 이명도 검사 + VNG 비디오안진검사. AAO-HNS 진단 기준 적용.</p>
             </div>
             <div class="cond-info-card">
-              <h4>✅ 치료</h4>
+              <h4><span class="emoji" aria-hidden="true">✅</span> 치료</h4>
               <p>이뇨제·저염식이 + 스테로이드 고실내주사. 난치성: 내림프낭 감압술 또는 화학적 미로파괴술.</p>
             </div>
             <div class="cond-info-card">
-              <h4>⚠️ 주의사항</h4>
+              <h4><span class="emoji" aria-hidden="true">⚠️</span> 주의사항</h4>
               <p>염분 2g/일 미만 제한, 카페인·알코올 절제. 스트레스 관리 병행 필요. 장기 추적 관찰 필수.</p>
             </div>
           </div>
@@ -1473,11 +1139,12 @@
          ============================================ -->
     <section id="examination" aria-labelledby="exam-title">
       <div class="container">
-        <div class="reveal">
-          <div class="badge teal">정밀 검사 안내</div>
+        <div class="exam-layout">
+        <div class="sticky reveal">
+          <div class="label">정밀 검사 안내</div>
           <h2 class="section-title" id="exam-title">
             마곡 어지럼증 검사,<br>
-            <span class="text-teal">무엇으로 진단하나요?</span>
+            <span>무엇으로 진단하나요?</span>
           </h2>
           <p class="section-sub">
             마곡코엔이비인후과는 VNG 비디오안진검사·Dix-Hallpike 검사·청력 검사 등을 통해
@@ -1485,15 +1152,11 @@
           </p>
         </div>
 
-        <div class="exam-grid reveal">
+        <div class="exam-grid">
 
           <!-- 검사 1: VNG -->
-          <article class="exam-card" id="exam-vng">
-            <div class="exam-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="3"/><path d="M20.188 10.934C21.072 11.326 21.5 11.689 21.5 12c0 .311-.428.674-1.312 1.066M3.812 13.066C2.928 12.674 2.5 12.311 2.5 12c0-.311.428-.674 1.312-1.066M12 3.812C11.608 2.928 11.245 2.5 10.934 2.5"/>
-              </svg>
-            </div>
+          <article class="exam-card reveal" id="exam-vng">
+            <div class="exam-figure photo" aria-hidden="true"><img src="images/vng-goggles.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><svg class="dg strip" viewBox="0 30 480 130"><path class="grid" d="M14 110H466"/><g class="trace"><polyline points="14.0,110.0 44.0,96.0 51.0,117.7 81.5,84.0 88.5,124.3 119.0,68.0 126.0,133.1 156.5,52.0 163.5,141.9 194.0,44.0 201.0,146.3 231.5,50.0 238.5,143.0 269.0,60.0 276.0,137.5 306.5,72.0 313.5,130.9 344.0,82.0 351.0,125.4 381.5,90.0 388.5,121.0 419.0,97.0 426.0,117.2 456.5,101.0 463.5,115.0"/></g></svg></div>
             <h3 class="exam-name">VNG 비디오안진검사</h3>
             <p class="exam-full-name">Videonystagmography</p>
             <!-- 네이버 SEO: 마곡 어지럼증 검사 키워드 자연 포함 -->
@@ -1507,17 +1170,13 @@
               <span class="exam-target-chip">전정신경염</span>
               <span class="exam-target-chip">메니에르병</span>
             </div>
-            <!-- 내부 링크: 검사 안내 → FAQ -->
-            <a href="#faq" class="exam-faq-link" id="vng-to-faq">FAQ에서 더 알아보기 →</a>
+            <!-- 내부 링크: 검사 안내 <span class="arr">→</span> FAQ -->
+            <a href="#faq" class="text-link exam-faq-link" id="vng-to-faq">FAQ에서 더 알아보기 <span class="arr">→</span></a>
           </article>
 
           <!-- 검사 2: Dix-Hallpike -->
-          <article class="exam-card" id="exam-dix2">
-            <div class="exam-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><path d="M15 2H9a1 1 0 00-1 1v2a1 1 0 001 1h6a1 1 0 001-1V3a1 1 0 00-1-1z"/>
-              </svg>
-            </div>
+          <article class="exam-card reveal" id="exam-dix2">
+            <div class="exam-figure photo" aria-hidden="true"><img src="images/dix-hallpike.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><svg class="dg overlay" viewBox="0 0 1120 630"><g class="trace"><path class="hot" d="M772 92C650 96 540 168 484 284M478 246L482 290L520 266"/></g></svg></div>
             <h3 class="exam-name">Dix-Hallpike 검사</h3>
             <p class="exam-full-name">두위변환 안진 유발 검사</p>
             <p class="exam-desc">
@@ -1529,17 +1188,13 @@
               <span class="exam-target-chip">이석증 (BPPV)</span>
               <span class="exam-target-chip">안진 유발</span>
             </div>
-            <a href="#faq" class="exam-faq-link" id="dix2-to-faq">FAQ에서 더 알아보기 →</a>
+            <a href="#faq" class="text-link exam-faq-link" id="dix2-to-faq">FAQ에서 더 알아보기 <span class="arr">→</span></a>
           </article>
 
 
           <!-- 검사 3: 청력검사 -->
-          <article class="exam-card" id="exam-audio">
-            <div class="exam-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/>
-              </svg>
-            </div>
+          <article class="exam-card reveal" id="exam-audio">
+            <div class="exam-figure" aria-hidden="true"><svg class="dg" viewBox="0 0 480 214"><path class="grid" d="M34 30H466"/><path class="grid" d="M34 70H466"/><path class="grid" d="M34 110H466"/><path class="grid" d="M34 150H466"/><path class="grid" d="M34 190H466"/><path class="grid" d="M60 20V200"/><path class="grid" d="M140 20V200"/><path class="grid" d="M220 20V200"/><path class="grid" d="M300 20V200"/><path class="grid" d="M380 20V200"/><path class="grid" d="M440 20V200"/><g class="trace"><path d="M60 62 L140 58 L220 62 L300 66 L380 74 L440 84"/><circle cx="60" cy="62" r="7" fill="#F3F6F9"/><circle cx="140" cy="58" r="7" fill="#F3F6F9"/><circle cx="220" cy="62" r="7" fill="#F3F6F9"/><circle cx="300" cy="66" r="7" fill="#F3F6F9"/><circle cx="380" cy="74" r="7" fill="#F3F6F9"/><circle cx="440" cy="84" r="7" fill="#F3F6F9"/><path class="hot" d="M60 158 L140 150 L220 128 L300 104 L380 100 L440 108"/><path class="hot" d="M54 152l12 12m0 -12l-12 12 M134 144l12 12m0 -12l-12 12 M214 122l12 12m0 -12l-12 12 M294 98l12 12m0 -12l-12 12 M374 94l12 12m0 -12l-12 12 M434 102l12 12m0 -12l-12 12"/></g></svg></div>
             <h3 class="exam-name">청력·이명 검사</h3>
             <p class="exam-full-name">순음청력·어음청력·이명도 검사</p>
             <p class="exam-desc">
@@ -1552,10 +1207,9 @@
               <span class="exam-target-chip">이명</span>
               <span class="exam-target-chip">돌발성난청</span>
             </div>
-            <a href="#faq" class="exam-faq-link" id="audio-to-faq">FAQ에서 더 알아보기 →</a>
+            <a href="#faq" class="text-link exam-faq-link" id="audio-to-faq">FAQ에서 더 알아보기 <span class="arr">→</span></a>
           </article>
-
-         
+        </div>
         </div>
       </div>
     </section>
@@ -1563,16 +1217,23 @@
     <!-- ============================================
          치료 프로세스
          ============================================ -->
-    <section id="treatment" class="bg-gray" aria-labelledby="treatment-title">
+    <section id="treatment" aria-labelledby="treatment-title">
       <div class="container">
-        <div class="reveal" style="text-align: center; margin-bottom: 64px;">
-          <div class="badge" style="display: inline-flex;">치료 과정</div>
+        <div class="section-head reveal">
+          <div class="label">치료 과정</div>
+          <div>
           <h2 class="section-title" id="treatment-title">
             마곡 어지럼증, 이렇게 치료합니다
           </h2>
-          <p class="section-sub" style="margin: 0 auto;">
+          <p class="section-sub">
             정확한 진단 후 원인 질환에 맞는 맞춤 치료를 제공합니다.
           </p>
+          </div>
+        </div>
+
+        <div class="wave" aria-hidden="true">
+          <svg viewBox="0 0 1200 220"><path class="base" d="M0 110H1200"/><path class="run" d="M0.0 202.0 L2.5 200.9 L5.0 199.1 L7.5 196.7 L10.0 193.7 L12.5 190.2 L15.0 186.2 L17.5 181.6 L20.0 176.7 L22.5 171.3 L25.0 165.6 L27.5 159.6 L30.0 153.3 L32.5 146.8 L35.0 140.2 L37.5 133.4 L40.0 126.6 L42.5 119.8 L45.0 113.1 L47.5 106.4 L50.0 99.9 L52.5 93.6 L55.0 87.5 L57.5 81.7 L60.0 76.1 L62.5 71.0 L65.0 66.2 L67.5 61.7 L70.0 57.8 L72.5 54.2 L75.0 51.2 L77.5 48.6 L80.0 46.5 L82.5 44.9 L85.0 43.8 L87.5 43.2 L90.0 43.1 L92.5 43.4 L95.0 44.3 L97.5 45.6 L100.0 47.4 L102.5 49.6 L105.0 52.1 L107.5 55.1 L110.0 58.4 L112.5 62.0 L115.0 65.9 L117.5 70.1 L120.0 74.5 L122.5 79.0 L125.0 83.7 L127.5 88.5 L130.0 93.4 L132.5 98.3 L135.0 103.3 L137.5 108.1 L140.0 112.9 L142.5 117.7 L145.0 122.2 L147.5 126.6 L150.0 130.8 L152.5 134.8 L155.0 138.5 L157.5 142.0 L160.0 145.2 L162.5 148.0 L165.0 150.6 L167.5 152.7 L170.0 154.6 L172.5 156.1 L175.0 157.2 L177.5 158.0 L180.0 158.4 L182.5 158.4 L185.0 158.1 L187.5 157.5 L190.0 156.5 L192.5 155.2 L195.0 153.6 L197.5 151.7 L200.0 149.6 L202.5 147.2 L205.0 144.5 L207.5 141.7 L210.0 138.7 L212.5 135.5 L215.0 132.2 L217.5 128.8 L220.0 125.3 L222.5 121.7 L225.0 118.2 L227.5 114.6 L230.0 111.1 L232.5 107.6 L235.0 104.2 L237.5 100.9 L240.0 97.7 L242.5 94.7 L245.0 91.8 L247.5 89.1 L250.0 86.7 L252.5 84.4 L255.0 82.3 L257.5 80.5 L260.0 78.9 L262.5 77.6 L265.0 76.6 L267.5 75.8 L270.0 75.2 L272.5 75.0 L275.0 74.9 L277.5 75.2 L280.0 75.7 L282.5 76.4 L285.0 77.3 L287.5 78.5 L290.0 79.9 L292.5 81.5 L295.0 83.2 L297.5 85.2 L300.0 87.2 L302.5 89.4 L305.0 91.7 L307.5 94.1 L310.0 96.6 L312.5 99.1 L315.0 101.7 L317.5 104.3 L320.0 106.9 L322.5 109.4 L325.0 111.9 L327.5 114.4 L330.0 116.8 L332.5 119.1 L335.0 121.2 L337.5 123.3 L340.0 125.2 L342.5 127.0 L345.0 128.7 L347.5 130.1 L350.0 131.4 L352.5 132.6 L355.0 133.5 L357.5 134.3 L360.0 134.8 L362.5 135.2 L365.0 135.4 L367.5 135.4 L370.0 135.2 L372.5 134.8 L375.0 134.3 L377.5 133.6 L380.0 132.7 L382.5 131.7 L385.0 130.5 L387.5 129.3 L390.0 127.9 L392.5 126.4 L395.0 124.8 L397.5 123.1 L400.0 121.3 L402.5 119.5 L405.0 117.7 L407.5 115.9 L410.0 114.0 L412.5 112.1 L415.0 110.3 L417.5 108.5 L420.0 106.7 L422.5 105.0 L425.0 103.3 L427.5 101.7 L430.0 100.3 L432.5 98.9 L435.0 97.6 L437.5 96.4 L440.0 95.3 L442.5 94.4 L445.0 93.6 L447.5 92.9 L450.0 92.4 L452.5 92.0 L455.0 91.7 L457.5 91.6 L460.0 91.6 L462.5 91.8 L465.0 92.1 L467.5 92.5 L470.0 93.0 L472.5 93.6 L475.0 94.4 L477.5 95.2 L480.0 96.1 L482.5 97.1 L485.0 98.2 L487.5 99.4 L490.0 100.6 L492.5 101.9 L495.0 103.2 L497.5 104.5 L500.0 105.9 L502.5 107.2 L505.0 108.6 L507.5 109.9 L510.0 111.2 L512.5 112.5 L515.0 113.7 L517.5 114.9 L520.0 116.1 L522.5 117.1 L525.0 118.1 L527.5 119.1 L530.0 119.9 L532.5 120.7 L535.0 121.3 L537.5 121.9 L540.0 122.4 L542.5 122.8 L545.0 123.0 L547.5 123.2 L550.0 123.3 L552.5 123.3 L555.0 123.2 L557.5 123.0 L560.0 122.7 L562.5 122.3 L565.0 121.8 L567.5 121.3 L570.0 120.7 L572.5 120.0 L575.0 119.2 L577.5 118.4 L580.0 117.6 L582.5 116.7 L585.0 115.8 L587.5 114.9 L590.0 113.9 L592.5 112.9 L595.0 111.9 L597.5 111.0 L600.0 110.0 L602.5 109.1 L605.0 108.1 L607.5 107.2 L610.0 106.4 L612.5 105.5 L615.0 104.8 L617.5 104.1 L620.0 103.4 L622.5 102.8 L625.0 102.2 L627.5 101.8 L630.0 101.4 L632.5 101.0 L635.0 100.7 L637.5 100.5 L640.0 100.4 L642.5 100.4 L645.0 100.4 L647.5 100.5 L650.0 100.6 L652.5 100.8 L655.0 101.1 L657.5 101.5 L660.0 101.9 L662.5 102.3 L665.0 102.8 L667.5 103.4 L670.0 103.9 L672.5 104.5 L675.0 105.2 L677.5 105.9 L680.0 106.5 L682.5 107.2 L685.0 107.9 L687.5 108.6 L690.0 109.4 L692.5 110.1 L695.0 110.7 L697.5 111.4 L700.0 112.1 L702.5 112.7 L705.0 113.3 L707.5 113.8 L710.0 114.3 L712.5 114.8 L715.0 115.3 L717.5 115.6 L720.0 116.0 L722.5 116.3 L725.0 116.5 L727.5 116.7 L730.0 116.9 L732.5 116.9 L735.0 117.0 L737.5 117.0 L740.0 116.9 L742.5 116.8 L745.0 116.6 L747.5 116.4 L750.0 116.2 L752.5 115.9 L755.0 115.5 L757.5 115.2 L760.0 114.8 L762.5 114.4 L765.0 113.9 L767.5 113.4 L770.0 113.0 L772.5 112.5 L775.0 112.0 L777.5 111.5 L780.0 110.9 L782.5 110.4 L785.0 109.9 L787.5 109.4 L790.0 108.9 L792.5 108.5 L795.0 108.0 L797.5 107.6 L800.0 107.2 L802.5 106.8 L805.0 106.5 L807.5 106.2 L810.0 105.9 L812.5 105.6 L815.0 105.4 L817.5 105.3 L820.0 105.1 L822.5 105.0 L825.0 105.0 L827.5 105.0 L830.0 105.0 L832.5 105.0 L835.0 105.1 L837.5 105.2 L840.0 105.4 L842.5 105.6 L845.0 105.8 L847.5 106.0 L850.0 106.3 L852.5 106.6 L855.0 106.9 L857.5 107.2 L860.0 107.5 L862.5 107.9 L865.0 108.2 L867.5 108.6 L870.0 109.0 L872.5 109.3 L875.0 109.7 L877.5 110.1 L880.0 110.4 L882.5 110.8 L885.0 111.1 L887.5 111.5 L890.0 111.8 L892.5 112.0 L895.0 112.3 L897.5 112.6 L900.0 112.8 L902.5 113.0 L905.0 113.2 L907.5 113.3 L910.0 113.4 L912.5 113.5 L915.0 113.6 L917.5 113.6 L920.0 113.7 L922.5 113.6 L925.0 113.6 L927.5 113.5 L930.0 113.5 L932.5 113.3 L935.0 113.2 L937.5 113.0 L940.0 112.9 L942.5 112.7 L945.0 112.5 L947.5 112.3 L950.0 112.0 L952.5 111.8 L955.0 111.5 L957.5 111.3 L960.0 111.0 L962.5 110.7 L965.0 110.5 L967.5 110.2 L970.0 109.9 L972.5 109.7 L975.0 109.4 L977.5 109.2 L980.0 108.9 L982.5 108.7 L985.0 108.5 L987.5 108.3 L990.0 108.1 L992.5 108.0 L995.0 107.8 L997.5 107.7 L1000.0 107.6 L1002.5 107.5 L1005.0 107.4 L1007.5 107.4 L1010.0 107.4 L1012.5 107.4 L1015.0 107.4 L1017.5 107.4 L1020.0 107.4 L1022.5 107.5 L1025.0 107.6 L1027.5 107.7 L1030.0 107.8 L1032.5 107.9 L1035.0 108.1 L1037.5 108.2 L1040.0 108.4 L1042.5 108.6 L1045.0 108.7 L1047.5 108.9 L1050.0 109.1 L1052.5 109.3 L1055.0 109.5 L1057.5 109.7 L1060.0 109.9 L1062.5 110.1 L1065.0 110.3 L1067.5 110.4 L1070.0 110.6 L1072.5 110.8 L1075.0 110.9 L1077.5 111.1 L1080.0 111.2 L1082.5 111.4 L1085.0 111.5 L1087.5 111.6 L1090.0 111.7 L1092.5 111.7 L1095.0 111.8 L1097.5 111.9 L1100.0 111.9 L1102.5 111.9 L1105.0 111.9 L1107.5 111.9 L1110.0 111.9 L1112.5 111.8 L1115.0 111.8 L1117.5 111.7 L1120.0 111.7 L1122.5 111.6 L1125.0 111.5 L1127.5 111.4 L1130.0 111.3 L1132.5 111.2 L1135.0 111.0 L1137.5 110.9 L1140.0 110.8 L1142.5 110.6 L1145.0 110.5 L1147.5 110.4 L1150.0 110.2 L1152.5 110.1 L1155.0 109.9 L1157.5 109.8 L1160.0 109.7 L1162.5 109.5 L1165.0 109.4 L1167.5 109.3 L1170.0 109.2 L1172.5 109.1 L1175.0 109.0 L1177.5 108.9 L1180.0 108.9 L1182.5 108.8 L1185.0 108.7 L1187.5 108.7 L1190.0 108.7 L1192.5 108.6 L1195.0 108.6 L1197.5 108.6 L1200.0 108.6"/></svg>
+          <span class="wave-bead"></span>
         </div>
 
         <div class="process-grid reveal">
@@ -1603,10 +1264,10 @@
     <!-- ============================================
          신뢰 수치 섹션
          ============================================ -->
-    <section class="bg-blue" aria-labelledby="stats-title">
+    <section class="stats-section" aria-labelledby="stats-title">
       <div class="container">
-        <div style="text-align: center; margin-bottom: 48px;" class="reveal">
-          <h2 class="section-title" id="stats-title" style="color: white;">
+        <div class="reveal">
+          <h2 class="section-title" id="stats-title">
             마곡코엔이비인후과를 선택하는 이유
           </h2>
         </div>
@@ -1637,37 +1298,35 @@
          ============================================ -->
     <section id="faq" aria-labelledby="faq-title">
       <div class="container">
-        <div class="reveal">
-          <div class="badge">자주 묻는 질문</div>
+        <div class="faq-layout">
+        <div class="sticky reveal">
+          <div class="label">자주 묻는 질문</div>
           <h2 class="section-title" id="faq-title">
             마곡 어지럼증 검사 &amp; 치료,<br>궁금한 점을 해결하세요
           </h2>
           <p class="section-sub">
-            <!-- 내부 링크: FAQ → 질환 소개 -->
-            <a href="#conditions" class="faq-internal-link" id="faq-to-conditions" style="display: inline;">
-              이석증·전정신경염·메니에르병 자세히 알아보기 →
+            <!-- 내부 링크: FAQ <span class="arr">→</span> 질환 소개 -->
+            <a href="#conditions" class="text-link faq-internal-link" id="faq-to-conditions">
+              이석증·전정신경염·메니에르병 자세히 알아보기 <span class="arr">→</span>
             </a>
           </p>
         </div>
 
-        <!-- 왼쪽-오른쪽 2열 배치 -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;" class="faq-cols reveal">
+        <div class="faq-cols reveal">
 
           <div class="faq-list" id="faq-col-left" role="list">
 
             <div class="faq-item" id="faq-1">
               <button class="faq-question" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
                 마곡 어지럼증 검사는 어떤 종류가 있나요?
-                <span class="faq-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
+                <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
                 <div class="faq-answer-inner">
                   마곡코엔이비인후과에서는 <strong>VNG 비디오안진검사</strong>,
                   Dix-Hallpike 두위변환 검사, 청력검사(순음·어음청력·이명도)를 통해
                   이석증·전정신경염·메니에르병의 원인을 정확히 감별합니다.
-                  <a href="#examination" class="faq-internal-link" id="faq1-to-exam">검사 상세 안내 →</a>
+                  <a href="#examination" class="text-link faq-internal-link" id="faq1-to-exam">검사 상세 안내 <span class="arr">→</span></a>
                 </div>
               </div>
             </div>
@@ -1675,15 +1334,13 @@
             <div class="faq-item" id="faq-2">
               <button class="faq-question" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
                 이석증은 1회 치료로 완치되나요?
-                <span class="faq-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
+                <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
                 <div class="faq-answer-inner">
                   이석증(BPPV)은 이석정복술(에플리 수기)로 대부분 <strong>1~3회 치료 후 80~90% 호전</strong>됩니다.
                   다만 재발률이 30~50%이므로, 재발 시 즉시 재방문하여 추가 정복술을 받는 것이 중요합니다.
-                  <a href="#conditions" class="faq-internal-link" id="faq2-to-conditions">이석증 자세히 보기 →</a>
+                  <a href="#conditions" class="text-link faq-internal-link" id="faq2-to-conditions">이석증 자세히 보기 <span class="arr">→</span></a>
                 </div>
               </div>
             </div>
@@ -1691,16 +1348,14 @@
             <div class="faq-item" id="faq-3">
               <button class="faq-question" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
                 전정신경염과 이석증은 어떻게 다른가요?
-                <span class="faq-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
+                <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
                 <div class="faq-answer-inner">
                   <strong>이석증</strong>은 머리 위치를 바꿀 때 수초~수분간 어지럼증이 나타나는 반면,
                   <strong>전정신경염</strong>은 갑자기 수일간 심한 어지럼증이 지속되며 구역·구토를 동반합니다.
                   정확한 감별을 위해 VNG 비디오안진검사가 필요합니다.
-                  <a href="#conditions" class="faq-internal-link" id="faq3-to-conditions">질환 비교 보기 →</a>
+                  <a href="#conditions" class="text-link faq-internal-link" id="faq3-to-conditions">질환 비교 보기 <span class="arr">→</span></a>
                 </div>
               </div>
             </div>
@@ -1712,16 +1367,14 @@
             <div class="faq-item" id="faq-4">
               <button class="faq-question" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
                 메니에르병의 어지럼증 발작은 얼마나 자주 오나요?
-                <span class="faq-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
+                <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
                 <div class="faq-answer-inner">
                   메니에르병의 어지럼증 발작은 개인차가 크며,
                   <strong>20분~수 시간 지속되는 발작이 수주~수개월 간격으로 반복</strong>됩니다.
                   반복될수록 청력 저하가 진행될 수 있어 조기 치료가 중요합니다.
-                  <a href="#conditions" class="faq-internal-link" id="faq4-to-conditions">메니에르병 자세히 보기 →</a>
+                  <a href="#conditions" class="text-link faq-internal-link" id="faq4-to-conditions">메니에르병 자세히 보기 <span class="arr">→</span></a>
                 </div>
               </div>
             </div>
@@ -1729,9 +1382,7 @@
             <div class="faq-item" id="faq-5">
               <button class="faq-question" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
                 어지럼증으로 언제 응급실에 가야 하나요?
-                <span class="faq-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
+                <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5">
                 <div class="faq-answer-inner">
@@ -1745,22 +1396,21 @@
             <div class="faq-item" id="faq-6">
               <button class="faq-question" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
                 마곡코엔이비인후과는 어디에 위치하나요?
-                <span class="faq-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
+                <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6">
                 <div class="faq-answer-inner">
                   <strong>서울 강서구 공항대로 164 류마타워 305호</strong>에 위치합니다.
-                  마곡나루역에서 도보 5분 거리이며,
+                  마곡역에서 도보 1분 거리이며,
                   전화 예약은 <strong>0507-1426-5075</strong>로 가능합니다.
-                  <a href="#access" class="faq-internal-link" id="faq6-to-access">내원 안내 보기 →</a>
+                  <a href="#access" class="text-link faq-internal-link" id="faq6-to-access">내원 안내 보기 <span class="arr">→</span></a>
                 </div>
               </div>
             </div>
 
           </div>
 
+        </div>
         </div>
       </div>
     </section>
@@ -1769,16 +1419,15 @@
          네이버 블로그 CTA (블로그 유입 유도)
          ============================================ -->
     <div class="blog-cta-section" role="complementary" aria-label="블로그 더 알아보기">
-      <div class="container" style="padding-top: 56px; padding-bottom: 56px;">
-        <div class="blog-cta-inner">
+      <div class="container">
+        <div class="blog-cta-inner reveal">
           <div class="blog-cta-text">
             <h2>마곡 어지럼증, 더 자세히 알고 싶다면?</h2>
             <p>이석증·전정신경염·메니에르병에 관한 전문 콘텐츠를 네이버 블로그에서 확인하세요.</p>
           </div>
           <!-- 네이버 블로그 URL 플레이스홀더 — 실제 URL로 교체 필요 -->
           <a href="https://blog.naver.com/magok2b" target="_blank" rel="noopener noreferrer"
-             class="blog-btn" id="blog-cta-btn">
-            <svg viewBox="0 0 24 24"><path d="M4 6.4V17.6C4 18.9255 5.0745 20 6.4 20H17.6C18.9255 20 20 18.9255 20 17.6V6.4C20 5.0745 18.9255 4 17.6 4H6.4C5.0745 4 4 5.0745 4 6.4ZM9.5 12.5L7 9H10L11.5 11.5L13 9H16L13.5 12.5L16 16H13L11.5 13.5L10 16H7L9.5 12.5Z"/></svg>
+             class="btn btn-ink" id="blog-cta-btn">
             네이버 블로그 자세히 알아보기
           </a>
         </div>
@@ -1789,13 +1438,15 @@
          내원 안내 / NAP 정보
          (네이버 NAP 완전 통일 — 병원명·주소·전화번호 동일 형식)
          ============================================ -->
-    <section id="access" class="bg-gray" aria-labelledby="access-title">
+    <section id="access" aria-labelledby="access-title">
       <div class="container">
-        <div class="reveal">
-          <div class="badge">내원 안내</div>
+        <div class="section-head reveal">
+          <div class="label">내원 안내</div>
+          <div>
           <h2 class="section-title" id="access-title">
             마곡코엔이비인후과<br>찾아오시는 방법
           </h2>
+          </div>
         </div>
 
         <div class="access-grid reveal">
@@ -1804,9 +1455,6 @@
             <div class="nap-block" itemscope itemtype="https://schema.org/MedicalClinic">
               <meta itemprop="name" content="마곡코엔이비인후과">
               <div class="nap-row">
-                <div class="nap-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
-                </div>
                 <div class="nap-text" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
                   <strong>병원 주소</strong><br>
                   <!-- 네이버 지도·플레이스 연동: 정확한 주소 통일 -->
@@ -1814,19 +1462,13 @@
                 </div>
               </div>
               <div class="nap-row">
-                <div class="nap-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                </div>
                 <div class="nap-text">
                   <strong>예약 전화</strong><br>
                   <!-- NAP 전화번호 통일 형식: 0507-1426-5075 -->
-                  <a href="tel:0507-1426-5075" id="access-phone" itemprop="telephone" style="color: var(--brand-primary); font-weight: 800; font-size: 20px;">0507-1426-5075</a>
+                  <a href="tel:0507-1426-5075" id="access-phone" itemprop="telephone">0507-1426-5075</a>
                 </div>
               </div>
               <div class="nap-row">
-                <div class="nap-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
-                </div>
                 <div class="nap-text">
                   <strong>교통편</strong><br>
                   5호선 마곡역 6번 또는 7번 출구 도보 1분<br>
@@ -1836,8 +1478,8 @@
             </div>
 
             <!-- 진료 시간 -->
-            <div style="margin-top: 32px;">
-              <h3 style="font-size: 16px; font-weight: 800; color: var(--neutral-ink); margin-bottom: 16px;">진료 시간</h3>
+            <div>
+              <h3 class="hours-title">진료 시간</h3>
               <table class="hours-table" aria-label="진료 시간 안내">
                 <tbody>
                   <tr><td>월·화·목·금</td><td>09:00 – 19:00</td></tr>
@@ -1861,12 +1503,11 @@
               </iframe>
               <div class="map-info-card">
                 <p>
-                  <strong style="color: var(--neutral-ink);">서울 강서구 공항대로 164</strong><br>
+                  <strong>서울 강서구 공항대로 164</strong><br>
                   류마타워 305호<br>
                   마곡코엔이비인후과
                 </p>
-                <a href="https://map.naver.com/v5/search/마곡코엔이비인후과" target="_blank" rel="noopener noreferrer" id="naver-map-link">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                <a href="https://map.naver.com/v5/search/마곡코엔이비인후과" target="_blank" rel="noopener noreferrer" id="naver-map-link" class="text-link">
                   네이버 지도에서 보기
                 </a>
               </div>
@@ -1880,11 +1521,14 @@
          CTA 배너
          ============================================ -->
     <div class="cta-band" role="complementary" aria-label="예약 안내">
+      <svg class="horizon" viewBox="0 0 1180 1180" aria-hidden="true" fill="none" stroke="#33429A" stroke-width="1.4">
+        <circle cx="590" cy="590" r="588" opacity=".5"/><circle cx="590" cy="590" r="430" opacity=".35"/>
+      </svg>
       <div class="container">
         <h2>마곡 어지럼증, 지금 정확히 진단받으세요</h2>
         <p>이석증·전정신경염·메니에르병 — VNG 정밀 검사로 당일 감별, 맞춤 치료 시작</p>
         <div class="cta-buttons">
-          <a href="tel:0507-1426-5075" class="btn btn-white" id="cta-band-phone">
+          <a href="tel:0507-1426-5075" class="btn btn-ink" id="cta-band-phone">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.01z"/></svg>
             0507-1426-5075 전화 예약
           </a>
@@ -1903,9 +1547,9 @@
         <div class="footer-brand">
           <h3>마곡코엔이비인후과</h3>
           <!-- NAP: 푸터에서도 동일 형식 유지 -->
-          <address style="font-style: normal; font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.6); margin-bottom: 16px;">
+          <address>
             서울특별시 강서구 공항대로 164 류마타워 305호<br>
-            Tel: <a href="tel:0507-1426-5075" id="footer-phone" style="color: rgba(255,255,255,0.6);">0507-1426-5075</a>
+            Tel: <a href="tel:0507-1426-5075" id="footer-phone">0507-1426-5075</a>
           </address>
         </div>
 
@@ -1949,131 +1593,166 @@
   </button>
 
   <script>
-    // =============================================
-    // 헤더 스크롤 처리
-    // =============================================
-    const header = document.getElementById('site-header');
-    const backToTop = document.getElementById('back-to-top');
-
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      header.classList.toggle('scrolled', y > 60);
-      backToTop.classList.toggle('visible', y > 400);
-    }, { passive: true });
-
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
     // =============================================
     // 모바일 메뉴
     // =============================================
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    let menuOpen = false;
+    const header = $('#site-header');
+    const backToTop = $('#back-to-top');
+    const menuBtn = $('#mobile-menu-btn');
+    const menu = $('#mobile-menu');
 
-    mobileMenuBtn.addEventListener('click', () => {
-      menuOpen = !menuOpen;
-      mobileMenu.classList.toggle('open', menuOpen);
-      mobileMenuBtn.setAttribute('aria-expanded', menuOpen);
+    const setMenu = (open) => {
+      menu.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+    };
+    menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+    $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
     });
+    window.matchMedia('(min-width: 1025px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
-    // 모바일 메뉴 링크 클릭 시 닫기
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        menuOpen = false;
-        mobileMenu.classList.remove('open');
-        mobileMenuBtn.setAttribute('aria-expanded', false);
+    // =============================================
+    // 이석 구슬: 원의 바닥에서 흔들리다 멈추는 감쇠 진자
+    // 스크롤하면 살짝 밀리고, 다시 중심으로 돌아온다
+    // =============================================
+    const bead = $('#hero-bead');
+    const hero = $('.hero-section');
+    let angle = calm.matches ? 0 : 1.45, speed = 0, swinging = false, last = 0;
+
+    const swing = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.032);
+      last = now;
+      speed += (-5.2 * Math.sin(angle) - 0.85 * speed) * dt;
+      angle += speed * dt;
+      if (Math.abs(angle) < 0.002 && Math.abs(speed) < 0.004) { angle = 0; speed = 0; swinging = false; }
+      bead.setAttribute('transform', `rotate(${(angle * 180 / Math.PI).toFixed(2)} 350 350)`);
+      if (swinging) requestAnimationFrame(swing);
+    };
+    const wake = () => {
+      if (swinging || calm.matches) return;
+      swinging = true; last = performance.now(); requestAnimationFrame(swing);
+    };
+    if (!calm.matches) {
+      bead.setAttribute('transform', `rotate(${angle * 180 / Math.PI} 350 350)`);
+      setTimeout(wake, 500);
+    }
+
+    // =============================================
+    // 스크롤 연동: 헤더 / 문장 채움 / 치료 파형
+    // =============================================
+    const fillTitle = $('.symptom-banner h2');
+    if (!calm.matches) {
+      const parts = fillTitle.textContent.trim().split(/\s+/);
+      fillTitle.textContent = '';
+      parts.forEach((word, i) => {
+        const s = document.createElement('span');
+        s.className = 'w'; s.textContent = word;
+        fillTitle.append(i ? ' ' : '', s);
       });
-    });
+    }
+    const words = $$('.w', fillTitle);
+
+    const wave = $('.wave');
+    const waveBead = $('.wave-bead');
+    const waveY = (p) => 110 + 92 * Math.exp(-p * 4.2) * Math.cos(p * Math.PI * 13);
+
+    let prevY = window.scrollY, ticking = false;
+    const onScroll = () => {
+      ticking = false;
+      const y = window.scrollY, vh = window.innerHeight, dy = y - prevY;
+
+      header.classList.toggle('scrolled', y > 40);
+      if (Math.abs(dy) > 4) {
+        header.classList.toggle('tucked', dy > 0 && y > 320 && !menu.classList.contains('open'));
+        if (y < hero.offsetHeight) { speed = clamp(speed + dy * 0.004, -1.6, 1.6); wake(); }
+        backToTop.classList.toggle('visible', dy < 0 && y > vh);
+        prevY = y;
+      }
+      if (y + vh > document.documentElement.scrollHeight - 80) backToTop.classList.add('visible');
+
+      if (calm.matches) return;
+      const t = fillTitle.getBoundingClientRect();
+      const tp = clamp((vh * 0.88 - t.top) / (vh * 0.36 + t.height));
+      words.forEach((w, i) => w.style.setProperty('--o', (0.16 + 0.84 * clamp(tp * (words.length + 1.5) - i)).toFixed(3)));
+
+      const w = wave.getBoundingClientRect();
+      const p = clamp((vh * 0.86 - w.top) / (vh * 0.5));
+      wave.style.setProperty('--p', p.toFixed(4));
+      waveBead.style.left = p * 100 + '%';
+      waveBead.style.top = waveY(p) / 220 * 100 + '%';
+    };
+    const requestTick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+    window.addEventListener('scroll', requestTick, { passive: true });
+    window.addEventListener('resize', requestTick);
+    onScroll();
+
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }));
 
     // =============================================
     // 질환 탭 전환
     // =============================================
-    const tabs = document.querySelectorAll('.cond-tab');
-    const panels = document.querySelectorAll('.cond-panel');
-
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const targetId = tab.getAttribute('aria-controls');
-        tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-        panels.forEach(p => p.classList.remove('active'));
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-        document.getElementById(targetId).classList.add('active');
+    const tabs = $$('.cond-tab');
+    const panels = $$('.cond-panel');
+    const tabBead = $('.tab-bead');
+    const placeBead = () => {
+      const t = $('.cond-tab.active');
+      tabBead.style.setProperty('--x', t.offsetLeft + t.offsetWidth / 2 - 6.5 + 'px');
+    };
+    const selectTab = (tab) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(p => p.classList.toggle('active', p.id === tab.getAttribute('aria-controls')));
+      placeBead();
+    };
+    tabs.forEach((tab, i) => {
+      tab.tabIndex = i ? -1 : 0;
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        selectTab(next); next.focus();
       });
     });
+    placeBead();
+    window.addEventListener('resize', placeBead);
+    document.fonts?.ready.then(() => { placeBead(); onScroll(); });
 
     // =============================================
     // FAQ 아코디언
     // =============================================
-    document.querySelectorAll('.faq-question').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const answer = item.querySelector('.faq-answer');
-        const isOpen = item.classList.contains('open');
-
-        // 모두 닫기
-        document.querySelectorAll('.faq-item.open').forEach(openItem => {
-          openItem.classList.remove('open');
-          openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-          openItem.querySelector('.faq-answer').style.maxHeight = null;
-        });
-
-        if (!isOpen) {
-          item.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-        }
-      });
-    });
-
-    // =============================================
-    // 스크롤 인터섹션 애니메이션
-    // =============================================
-    const revealEls = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    revealEls.forEach(el => revealObserver.observe(el));
-
-    // =============================================
-    // FAQ 2열 반응형 처리
-    // =============================================
-    const faqCols = document.querySelector('.faq-cols');
-    const mq = window.matchMedia('(max-width: 768px)');
-    const applyFaqLayout = (e) => {
-      if (e.matches) {
-        faqCols.style.gridTemplateColumns = '1fr';
-      } else {
-        faqCols.style.gridTemplateColumns = '1fr 1fr';
-      }
+    const setFaq = (item, open) => {
+      const answer = $('.faq-answer', item);
+      item.classList.toggle('open', open);
+      $('.faq-question', item).setAttribute('aria-expanded', open);
+      answer.style.maxHeight = open ? answer.scrollHeight + 'px' : null;
     };
-    mq.addEventListener('change', applyFaqLayout);
-    applyFaqLayout(mq);
+    $$('.faq-question').forEach(btn => btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const open = !item.classList.contains('open');
+      $$('.faq-item.open').forEach(i => setFaq(i, false));
+      if (open) setFaq(item, true);
+    }));
+    window.addEventListener('resize', () => $$('.faq-item.open').forEach(i => setFaq(i, true)));
 
     // =============================================
-    // 스무스 스크롤 (앵커 링크)
+    // 등장 모션
     // =============================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
-        if (href === '#') return;
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          const offset = 80;
-          const top = target.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      });
-    });
+    const io = new IntersectionObserver((entries) => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    $$('.reveal').forEach(el => io.observe(el));
   </script>
 
 </body>
